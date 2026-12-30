@@ -2,7 +2,7 @@
 
 - **Purpose:** Index of Module 6 artifacts.
 - **Audience:** FDE team, instructor.
-- **Status:** DRAFT v0.2 (2026-12-30), gate approval pending (D-M6-07). **Recommendation: no ML now; frame AT-03 (forecast) and AT-04 (stop risk) with entry criteria.**
+- **Status:** v0.2, APPROVED with accepted gaps (D-M6-07). **Recommendation: no ML now; frame AT-03 (forecast) and AT-04 (stop risk) with entry criteria.**
 - **Owner:** FDE team.
 - **Evidence:** See `00_input_gap_analysis.md`. No event data, labels, baselines or costs exist (E-18).
 - **Assumptions:** A-16, A-17.

@@ -2,7 +2,7 @@
 
 - **Purpose:** Record every change made in response to `05_validation_review.md`, so v0.1 (commit `520cefa`) stays reconstructible in Git history.
 - **Audience:** FDE team, instructor.
-- **Status:** DRAFT v0.2 (2026-12-30). Gate approval (D-M6-07) pending.
+- **Status:** DRAFT v0.2 (2026-12-30). Gate approved with accepted gaps (D-M6-07, 2026-12-30).
 - **Owner:** FDE team.
 - **Evidence:** DERIVED from the review findings; no new client evidence. All changes are RECOMMENDATION, relabelling or logic corrections.
 - **Assumptions:** None added.
