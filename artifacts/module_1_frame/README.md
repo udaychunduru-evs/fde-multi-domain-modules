@@ -2,7 +2,7 @@ Problem framing canvas, boundary map, causal loop and mini-redesign.
 
 Save editable artifacts here. Label drafts and preserve approved versions.
 
-## Index (Module 1, DRAFT v0.2, gate approval pending)
+## Index (Module 1 v0.2, APPROVED with accepted gaps on 2026-12-30; tag `m1-v0.2-approved`; see decision_log.csv D-05)
 | File | Content |
 |---|---|
 | 00_input_gap_analysis.md | Missing inputs, contradictions, unsupported claims |

@@ -2,7 +2,7 @@
 
 - **Purpose:** Record what changed between Module 1 versions and why, so no change is silent.
 - **Audience:** FDE team, instructor.
-- **Status:** Current Module 1 version is DRAFT v0.2 (2026-12-30). No version has been approved yet (gate pending, see `decision_log.csv` D-05).
+- **Status:** Module 1 v0.2 (commit `e568c10`) **APPROVED with accepted gaps** by the user on 2026-12-30 (`decision_log.csv` D-05). The artifact files still carry their "DRAFT v0.2" status lines; they were deliberately not edited after approval. Any further change must be a new version (v0.3) with a change log entry. Local git tag: `m1-v0.2-approved`.
 - **Owner:** FDE team (edits applied by Claude Code).
 - **Version history:** v0.1 = commit `635d334` (artifacts) and `8805b58` (validation review). Retrieve with `git show 635d334:artifacts/module_1_frame/<file>`.
 
