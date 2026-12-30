@@ -2,7 +2,7 @@
 
 - **Purpose:** Index of Module 5 artifacts.
 - **Audience:** FDE team, instructor.
-- **Status:** DRAFT v0.2 (2026-12-30), gate approval pending (D-M5-07).
+- **Status:** v0.2, APPROVED with accepted gaps (D-M5-07).
 - **Owner:** FDE team.
 - **Evidence:** See `00_input_gap_analysis.md`. No client data exists; no source is confirmed.
 - **Assumptions:** A-13..A-15.
