@@ -3,11 +3,11 @@
 - **Purpose:** Show the solution boundary, the people who use it, the existing systems and records it would draw on, and the trust boundaries between them.
 - **Audience:** FDE team, instructor, client architects and security.
 - **Decision supported:** What is inside the solution, what is outside, and where data crosses a trust boundary.
-- **Status:** DRAFT v0.1 (2026-12-30). **Technology-neutral. No system is confirmed. All flows are proposed (dashed).** Trust boundaries are RECOMMENDATION (network and security reality UNKNOWN, G-33).
+- **Status:** DRAFT v0.2 (2026-12-30; fixes from `06_validation_review.md`, see `07_change_log.md`). **Technology-neutral. No system is confirmed. All flows are proposed (dashed).** Trust boundaries are RECOMMENDATION (network and security reality UNKNOWN, G-33).
 - **Owner:** FDE team. Client owners: UNKNOWN.
 - **Evidence references:** E-02, E-04, E-05, E-06; `01_architecture_requirements.md`; Module 2 stakeholders SH-01..SH-09.
 
-Legend: **solid blue boxes** = logical components of the proposed solution (LOGICAL-NEW). **Dashed grey boxes** = CANDIDATE-EXISTING (leads from the brief; may not exist). People are roles (SH- IDs). Nothing here is a vendor or product.
+Legend: **solid blue boxes** = logical components of the proposed solution (LOGICAL-NEW). **Dashed grey boxes** = CANDIDATE-EXISTING (leads from the brief; may not exist) or ASSUMPTION (LC-04, LC-05; not in the brief). People are roles (SH- IDs). Nothing here is a vendor or product.
 
 ```mermaid
 flowchart LR
@@ -78,7 +78,7 @@ flowchart LR
 | Boundary | Contains | Crossing rule (proposed) | Open point |
 |---|---|---|---|
 | TB-A Operations zone | Existing records and systems that run production, planning and maintenance | Outbound extraction only, **read-only**, least privilege; nothing is written back (AR-14) | Network segmentation, allowed protocols and extraction windows UNKNOWN (G-33) |
-| TB-B Measurement zone | Ingestion, curated store, metric computation, sampling, monitoring | Receives only the fields needed; pseudonymised or no operator identity (AR-08); no inbound path to TB-A | Hosting, residency, retention UNKNOWN (G-35) |
+| TB-B Measurement zone | Ingestion, curated store, metric computation, sampling, monitoring | Receives only the fields needed; no operator identity (AR-08, ADR-002); no inbound path to TB-A | Hosting, residency, retention UNKNOWN (G-35) |
 | TB-C Consumption zone | Role-based views | Users authenticate; views enforce role and purpose (AR-07, AR-11) | Identity standard UNKNOWN (G-34) |
 | TB-D Governance | Definitions registry; identity, access and audit | Changes to definitions are approved and versioned (AR-04); access decisions logged | Definition owner and approver UNKNOWN (G-28, G-38) |
 

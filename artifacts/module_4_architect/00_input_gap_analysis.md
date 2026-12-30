@@ -21,6 +21,7 @@ Consequences:
 |---|---|
 | CONFIRMED | Evidence from the client or an authorised stakeholder that the system exists and what it does. **None yet.** |
 | CANDIDATE-EXISTING | A lead from the brief that a system or record of this kind may exist. Existence, scope and ownership unknown. |
+| ASSUMPTION | A source or record the team assumes may exist; not stated in the brief (v0.2; see A-11, A-12). |
 | LOGICAL-NEW | A function the solution would need; not a product choice; may be met by something that already exists. |
 | LOGICAL-DEFERRED | A function intentionally postponed (Module 6). |
 

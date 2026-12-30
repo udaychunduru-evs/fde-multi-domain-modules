@@ -19,3 +19,5 @@ A-10,Operator identity is not needed for any decision in the register,ASSUMPTION
 AH-01,Existing records suffice for a batch measurement layer without new instrumentation,HYPOTHESIS,Determines scope of O3,Masked sample shows usable run stop and maintenance records with timestamps,FDE team,Open
 AH-02,Process-first work (definitions and sampled consistency checks) improves coding consistency before any new data layer,HYPOTHESIS,Justifies ADR-001 O2,MET-12 improves after definitions and guidance,FDE team,Open
 AH-03,Batch refresh meets the latency needs of all eight decisions,HYPOTHESIS,Supports batch default,Decision latency evidence (G-36) shows no decision needs fresher data,FDE team,Open
+A-11,Quality and rework records exist and can be linked to runs,ASSUMPTION,Basis of LC-04 and MET-10 guardrail; not stated in the brief,Confirm with source owners (G-31),FDE team,Open
+A-12,Reports exist today that show output or downtime and can be compared with computed metrics,ASSUMPTION,Basis of LC-05 and MET-14; not stated in the brief (E-04 only says leaders want a clearer view),Confirm which reports exist (G-09 G-32),FDE team,Open

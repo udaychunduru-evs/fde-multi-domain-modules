@@ -3,7 +3,7 @@
 - **Purpose:** Record the main architecture choices, the options considered, the trade-offs and the consequences, so the reasoning can be challenged and reversed.
 - **Audience:** FDE team, instructor, sponsor, client architects and security.
 - **Decision supported:** The staged direction for the logical solution and the privacy posture for operator-level data.
-- **Status:** DRAFT v0.1 (2026-12-30). **Both ADRs are PROPOSED. Nothing is decided.** Approval requires the client sponsor and architecture owner (UNKNOWN).
+- **Status:** DRAFT v0.2 (2026-12-30; fixes from `06_validation_review.md`, see `07_change_log.md`). **Both ADRs are PROPOSED. Nothing is decided.** Approval requires the client sponsor and architecture owner (UNKNOWN).
 - **Owner:** FDE team. Approver: UNKNOWN.
 - **Evidence references:** `01_architecture_requirements.md`; Modules 1 to 3; E-05; G-31..G-40.
 
@@ -40,7 +40,7 @@
 | O6 Replace or upgrade production systems | New execution, planning or maintenance systems |
 
 ### Trade-offs
-Qualitative only; no figures. "+" favourable, "−" unfavourable, "?" depends on unknowns.
+Qualitative only; no figures. **ASSUMPTION: ratings are team judgement, not evidence; to be challenged by the architecture owner (UNKNOWN).** "+" favourable, "−" unfavourable, "?" depends on unknowns.
 
 | Driver | O1 | O2 | O3 | O4 | O5 | O6 |
 |---|---|---|---|---|---|---|
@@ -75,7 +75,7 @@ Read-only extraction; zones and a deny-by-default access model (TB-A to TB-D); n
 Idempotent loads, quarantine of bad records, partial-load flags, reprocessing from retained history, no write-back (so no ability to disrupt production). Availability targets UNKNOWN (G-37).
 
 ### Cost (qualitative; no figures)
-O2 is mainly people time; O3 adds integration, storage, run and support effort; O4 is the most demanding to build and run; O5 and O6 are not justified yet. Costs feed C1 and C2 in the ROI model and remain UNKNOWN (G-25).
+O2 is mainly people time; O3 adds integration, storage, run and support effort; O4 is assumed (ASSUMPTION, team judgement) to be the most demanding to build and run; O5 and O6 are not justified yet. Costs feed C1 and C2 in the ROI model and remain UNKNOWN (G-25).
 
 ### Consequences
 - **Positive:** reversible and evidence-led; addresses the stated complication first; privacy by design; no vendor lock-in at this stage.
@@ -116,7 +116,7 @@ Operators use the downtime reason codes (E-05). Shift and operator attributes ca
 Simpler privacy review and a clearer message to the workforce. Some root-cause questions would need a separate, approved process. Reversible by an approved change with a recorded purpose.
 
 ### Review triggers
-Approved purpose for operator-level analysis; labour or legal advice; a source that cannot omit identity at extraction (then hash or drop in LC-07).
+Approved purpose for operator-level analysis; labour or legal advice; a source that cannot omit identity at extraction (then drop in LC-07; hash only with recorded approval).
 
 ---
 
