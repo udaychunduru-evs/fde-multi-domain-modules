@@ -1,3 +1,3 @@
 # Selected business problem
 
-Paste one initial vague business problem here. Do not add facilitator-only complications at the start.
+A manufacturing organization is missing production targets despite having established production lines, maintenance teams and planning processes. Some production runs are completed as planned, while others experience delays and unexpected interruptions. Leaders want a clearer view of the factors affecting output and reliability.
