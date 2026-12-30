@@ -1,0 +1,21 @@
+id,item,type,why_it_matters,validation_question,owner,status
+G-52,Intervention window: what action is possible after a warning by whom and how long it takes (extends DEC-05),UNKNOWN,A prediction without a usable action has no value,What can supervisors or maintenance do and how early must they know?,UNKNOWN,Open
+G-53,Cost of a false alarm and of a missed event in client terms (extends G-23 G-25),UNKNOWN,Threshold choice and business-linked metrics,What does an unnecessary inspection cost and what does a missed stop cost?,UNKNOWN,Open
+G-54,What counts as an event worth predicting: minimum duration resource planned or unplanned cause,UNKNOWN,Target definition,Which stops matter for decisions?,UNKNOWN,Open
+G-55,Prediction horizon each decision needs,UNKNOWN,Horizon and prediction time,How far ahead must a warning come?,UNKNOWN,Open
+G-56,Event base rate and number of labelled examples,UNKNOWN,Feasibility of any model,How many qualifying events occur per period per resource?,UNKNOWN,Open
+G-57,Label reliability for stop times (G-42) and cause codes (E-05),UNKNOWN,Noisy labels limit learning,How much do recorded stops differ from an independent record?,UNKNOWN,Open
+G-58,Who acts on alerts with what capacity and tolerance for false alarms,UNKNOWN,Alert fatigue and acceptance,How many alerts can a role handle per period?,UNKNOWN,Open
+G-59,Model governance: approver owner retraining owner safety and regulatory constraints,UNKNOWN,Operational acceptance,Who approves and owns a model and its changes?,UNKNOWN,Open
+G-60,Whether process or condition signals exist and may be used (SCADA is a lead only),UNKNOWN,Feature availability,What signals exist and at what latency?,UNKNOWN,Open
+G-61,Regime changes in history: product mix maintenance policy equipment changes,UNKNOWN,Validation split design,What changed and when?,UNKNOWN,Open
+G-62,Entry time of each record (when recorded not only when the event happened),UNKNOWN,Needed to rebuild what was known at prediction time; absent from Module 5 contracts DC-01 to DC-03,Do sources store entry time and edit history?,UNKNOWN,Open
+C-20,DEC-05 implies in-run signals but batch is the default,UNKNOWN,Prediction timing,Prefer batch-supported prediction times; defer in-run,FDE team,Open
+C-21,Facilitator suggests prediction but the brief says not prescribed,UNKNOWN,Risk of solutioneering,Frame prediction as one candidate among rules and no-ML options,FDE team,Open
+C-22,Cause-of-stop labels rest on inconsistent codes (E-05),UNKNOWN,A model would learn the inconsistency,Do not predict cause; fix definitions first,FDE team,Open
+C-23,A model could be proposed to fix coding inconsistency which is a process problem,UNKNOWN,Wrong tool for the problem,Process first (ADR-001 O2),FDE team,Open
+A-16,A usable action exists between a warning and the event,ASSUMPTION,Value of any prediction,Interviews with supervisors and maintenance planners (G-52),FDE team,Open
+A-17,History long enough for temporal validation exists (extends A-15),ASSUMPTION,Validation design,Confirm history depth and event counts (G-50 G-56),FDE team,Open
+AH-06,Unplanned stops at a resource are partly predictable from recent stop history maintenance state and schedule load,HYPOTHESIS,Basis for AT-04,Offline test against baselines once entry criteria are met,FDE team,Open
+AH-07,A pre-run or daily risk list is actionable even if in-run prediction is not,HYPOTHESIS,Fits the batch default,Review with supervisors (G-52 G-58),FDE team,Open
+AH-08,Simple rules from agreed definitions capture most usable signal,HYPOTHESIS,Decides whether ML adds value,Compare BL-2 and BL-3 with any later model,FDE team,Open

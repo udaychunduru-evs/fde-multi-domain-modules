@@ -1,0 +1,20 @@
+id,type,name,description,source_contract,available_at_T,leakage_risk,leakage_checks,label,status,notes
+LB-01,label,Unplanned stop at least D minutes within H,Binary label per resource-window,DC-02,n/a,High if late entries or recoding change history,LK-2; LK-5; LK-7; LK-9,HYPOTHESIS,Open,D and H UNKNOWN (G-54 G-55)
+FH-01,feature,Unplanned stop count in last N days,Recent stop history of the resource,DC-02,Yes if entry time known,Medium (late entries),LK-1; LK-7,HYPOTHESIS,Open,N UNKNOWN
+FH-02,feature,Time since last unplanned stop,Elapsed time from last prior stop end,DC-02,Yes if entry time known,Medium,LK-1; LK-7,HYPOTHESIS,Open,Uses only stops ended before T
+FH-03,feature,Share of other or uncoded stops in recent window,Data-quality indicator,DC-02,Yes if entry time known,Low,LK-1,HYPOTHESIS,Open,Not a cause indicator
+FH-04,feature,Time since last preventive work order,From completed preventive work,DC-03,Yes for work completed before T,Low,LK-1; LK-2,HYPOTHESIS,Open,Depends on work_type taxonomy (G-14)
+FH-05,feature,Open reactive work orders at T,Backlog state at T,DC-03,Needs as-of status,High if only final status stored,LK-1; LK-7,HYPOTHESIS,Open,Needs status history
+FH-06,feature,Planned run length and quantity in window,Planned load,DC-01,Yes,Low,LK-1,HYPOTHESIS,Open,Plan version at T must be used
+FH-07,feature,Schedule changes before T,Count of changes recorded before T,DC-01,Only changes recorded before T,Medium,LK-1,HYPOTHESIS,Open,Needs entry time
+FH-08,feature,Day of week and calendar position,Calendar only; no shift,DC-05,Yes,Low,LK-10,HYPOTHESIS,Open,Shift excluded (K-02)
+FH-09,feature,Recent speed or plan attainment of resource,From runs closed before T,DC-01,Runs closed before T only,Medium (late closure),LK-1; LK-3; LK-4,HYPOTHESIS,Open,MET-11 MET-01 inputs
+FH-10,feature,Product or run type,Run characteristic,Not in DC-01,UNKNOWN,Low,LK-1,HYPOTHESIS,Blocked,Field missing from contract
+FH-11,feature,Process or condition signals,Signals from equipment,Not in any contract,UNKNOWN (G-60),Unknown,LK-1,HYPOTHESIS,Blocked,Out of scope until sources and latency known
+FH-12,feature,Recent first-pass yield or rework,From quality records,DC-04,Only if linked and available before T,Medium,LK-1; LK-4,HYPOTHESIS,Open,Optional source (A-11)
+FX-1,excluded,Operator or technician identity,Forbidden input,none,n/a,n/a,LK-10,n/a,Excluded,ADR-002
+FX-2,excluded,shift_label,Forbidden as feature or subgroup,DC-02,n/a,n/a,LK-10,n/a,Excluded,K-02 until met
+FX-3,excluded,Values recorded after T,Includes stop_end actual_end good_quantity closed_flag of open runs,DC-01; DC-02,n/a,n/a,LK-1; LK-3,n/a,Excluded,Leakage
+FX-4,excluded,Target stop reason code duration work order,Post-outcome information,DC-02; DC-03,n/a,n/a,LK-2,n/a,Excluded,Leakage
+FX-5,excluded,Metric results over period including label window,Aggregation leakage,DC-08,n/a,n/a,LK-4,n/a,Excluded,Leakage
+FX-6,excluded,Combinations that single out a person,Identity by combination,DC-02,n/a,n/a,LK-10,n/a,Excluded,G-51
