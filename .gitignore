@@ -20,3 +20,6 @@ desktop.ini
 # Environment secrets
 .env
 .env.*
+
+# Private client inputs (confidential; never commit)
+*.private.*
