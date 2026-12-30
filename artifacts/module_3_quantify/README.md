@@ -2,7 +2,7 @@ Decision architecture, KPI tree, metric dictionary, baseline, value hypotheses, 
 
 Save editable artifacts here. Label drafts and preserve approved versions.
 
-## Index (Module 3, DRAFT v0.2, gate approval pending)
+## Index (Module 3 v0.2, APPROVED with accepted gaps on 2026-12-30; tag `m3-v0.2-approved`; see decision_log.csv D-M3-06)
 No quantitative client evidence exists. Metric definitions are PROPOSED, every baseline is UNKNOWN (two qualitative exceptions), and no financial figure is stated. The ROI model is a structure with blank, editable inputs.
 
 | File | Content |

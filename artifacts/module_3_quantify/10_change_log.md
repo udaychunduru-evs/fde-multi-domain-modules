@@ -2,7 +2,7 @@
 
 - **Purpose:** Record what changed between Module 3 versions and why, so no change is silent.
 - **Audience:** FDE team, instructor.
-- **Status:** Current Module 3 version is DRAFT v0.2 (2026-12-30). **Not approved.** The gate decision (`decision_log.csv` D-M3-06) is pending.
+- **Status:** Module 3 v0.2 (commit `73a7299`) **APPROVED with accepted gaps** by the user on 2026-12-30 (`decision_log.csv` D-M3-06). Approval covers the "traceable and transparent" limb only; no baseline, value or cost figure exists. Artifact files still carry "DRAFT v0.2" status lines and were deliberately not edited after approval; any change must be a new version (v0.3) with a change log entry. Local git tag: `m3-v0.2-approved`.
 - **Owner:** FDE team (edits applied by Claude Code).
 - **Version history:** v0.1 = commit `1daff0c` (artifacts) and `402de47` (validation review). Retrieve with `git show 1daff0c:artifacts/module_3_quantify/<file>`.
 
