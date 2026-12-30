@@ -2,7 +2,7 @@ Discovery plan, stakeholder map, personas, journey, capability map, SIPOC, depen
 
 Save editable artifacts here. Label drafts and preserve approved versions.
 
-## Index (Module 2, DRAFT v0.2, gate approval pending)
+## Index (Module 2 v0.2, APPROVED with accepted gaps on 2026-12-30; tag `m2-v0.2-approved`; see decision_log.csv D-M2-05)
 No client workflow evidence exists yet. All process content is HYPOTHESIS; the gate can currently be met only through explicit gaps (see 00_input_gap_analysis.md section 1).
 
 | File | Content |

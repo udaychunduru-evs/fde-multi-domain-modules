@@ -2,7 +2,7 @@
 
 - **Purpose:** Record what changed between Module 2 versions and why, so no change is silent.
 - **Audience:** FDE team, instructor.
-- **Status:** Current Module 2 version is DRAFT v0.2 (2026-12-30). **Not approved.** The gate decision (`decision_log.csv` D-M2-05) is pending.
+- **Status:** Module 2 v0.2 (commit `8a92e3d`) **APPROVED with accepted gaps** by the user on 2026-12-30 (`decision_log.csv` D-M2-05). Approval covers the "gaps explicit" limb only; nothing in Module 2 is client-validated. Artifact files still carry "DRAFT v0.2" status lines and were deliberately not edited after approval; any change must be a new version (v0.3) with a change log entry. Local git tag: `m2-v0.2-approved`.
 - **Owner:** FDE team (edits applied by Claude Code).
 - **Version history:** v0.1 = commit `c6cedaa` (artifacts) and `cb545e5` (validation review). Retrieve with `git show c6cedaa:artifacts/module_2_discover/<file>`.
 
