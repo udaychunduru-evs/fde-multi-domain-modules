@@ -9,6 +9,7 @@ G-47,Approval route purpose and consent for extracts containing shift or role in
 G-48,Retention deletion legal-hold and residency rules per source and for the measurement store (extends G-35),UNKNOWN,Contract retention fields,What must be kept or deleted and where may it sit?,UNKNOWN,Open
 G-49,Change control for source schemas and code lists,UNKNOWN,Contract versioning,How are consumers told of changes?,UNKNOWN,Open
 G-50,History depth available per source,UNKNOWN,Baseline window,How many months or years can be extracted?,UNKNOWN,Open
+G-51,Minimum group size before any result grouped by shift or role is shown,UNKNOWN,Shift plus resource plus time can single out a person,What size does the privacy owner require?,UNKNOWN,Open
 C-17,Contracts requested before any source is seen,UNKNOWN,Risk of treating logical fields as client fields,Label as drafts of logical needs,FDE team,Open
 C-18,Readiness rating requested with no evidence,UNKNOWN,Risk of false READY,Default UNKNOWN; NOT READY only on evidence,FDE team,Open
 C-19,Synthetic CSVs in data/synthetic could tempt a readiness test,UNKNOWN,Synthetic data is not client evidence,Not used,FDE team,Open

@@ -2,8 +2,9 @@ contract,data_object,source,component,interface,flows,metrics,decisions,requirem
 DC-01,DO-01,SRC-01; SRC-02,LC-01; LC-02,IF-01; IF-02,FL-01; FL-02,MET-01; MET-02; MET-03; MET-09; MET-11; MET-20; MET-21,DEC-01; DEC-02,AR-01; AR-09; AR-14,business-confidential,UNKNOWN,CB-1; CB-2; CB-4; CB-5
 DC-02,DO-02,SRC-01,LC-01,IF-01,FL-03,MET-04; MET-05; MET-06; MET-07; MET-12; MET-13,DEC-03; DEC-04; DEC-05; DEC-06,AR-02; AR-08; AR-09; AR-14,may identify individuals (G-10),NOT READY,CB-1; CB-2; CB-3; CB-4; CB-5; CB-6; CB-7
 DC-03,DO-03,SRC-03,LC-03,IF-03,FL-04,MET-06; MET-07; MET-08,DEC-03; DEC-04,AR-03; AR-09; AR-14,low to medium,UNKNOWN,CB-1; CB-2; CB-5; CB-6
-DC-04,DO-04,SRC-04,LC-04,IF-04,FL-05,MET-10,DEC-01,AR-16,business-confidential,UNKNOWN,CB-1; CB-2
+DC-04,DO-04,SRC-04,LC-04,IF-04,FL-05,MET-10,DEC-05; DEC-07,AR-16,business-confidential,UNKNOWN,CB-1; CB-2
 DC-05,DO-05,SRC-06,LC-06,IF-05; IF-14,FL-07,all,DEC-06; DEC-07,AR-04; AR-05,low,NOT READY,CB-3; CB-4
 DC-06,DO-07,SRC-07,LC-10,IF-09a; IF-09b,FL-10; FL-11,MET-12; MET-13,DEC-06,AR-06; AR-08,sensitive until G-10 cleared,NOT READY,CB-3; CB-7
 DC-07,DO-08,SRC-05,LC-05,IF-11,FL-06,MET-14; MET-15,DEC-07,AR-10,business-confidential,UNKNOWN,CB-1; CB-2
 DC-08,DO-06,LC-09,LC-09,IF-08,FL-12,all computable,DEC-01..DEC-07,AR-05; AR-07; AR-10,business-confidential,NOT READY,CB-4
+OFFLINE-DEC-08,none,SRC-08; SRC-09; SRC-10,none,none,FL-14,MET-16; MET-17; MET-18; MET-19,DEC-08,none (outside architecture),confidential and private (D-M3-07),OFFLINE (not rated),finance inputs via DR-11; MET-16 undefined (G-30)

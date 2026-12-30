@@ -3,7 +3,7 @@
 - **Purpose:** Rate each data contract's readiness, show the blockers that stop each metric, and define what evidence would change a rating.
 - **Audience:** FDE team, instructor, client sponsor and data owners.
 - **Decision supported:** Whether any feed can be built or any metric computed now, and what must be obtained first.
-- **Status:** DRAFT v0.1 (2026-12-30). **Result: 0 READY, 0 PARTIALLY READY, 4 NOT READY, 4 UNKNOWN.** No source has been seen, so UNKNOWN is the honest default.
+- **Status:** DRAFT v0.2 (2026-12-30; fixes from `05_validation_review.md`, see `06_change_log.md`). **Result: 0 READY, 0 PARTIALLY READY, 4 NOT READY, 4 UNKNOWN.** No source has been seen, so UNKNOWN is the honest default.
 - **Owner:** FDE team. Rating approvers: UNKNOWN (G-38).
 - **Evidence:** E-05 (PROVIDED-FACT) and Module 3 definition status (DERIVED: all MET definitions PROPOSED) support the only NOT READY ratings that rest on evidence. Absence of approvals for G-10 and G-47 is OBSERVED-EVIDENCE (E-14, E-16).
 - **Assumptions:** A-13, A-14, A-15.
@@ -23,6 +23,7 @@
 3. **No averaging.** Overall rating is the weakest critical dimension: any NOT READY gives NOT READY; otherwise any UNKNOWN gives UNKNOWN. A strong dimension never offsets a weak one.
 4. A metric is computable only if every contract it needs is at least PARTIALLY READY for it.
 5. Batch is the default. Freshness is not rated until decision latency is known (G-36).
+6. **Pending critical approval counts as NOT READY (basis stated).** An approval not yet sought or not yet given is a pending critical dimension, not a failed check. Such ratings are marked "(pending)" and move as soon as the approval is recorded.
 
 ## Readiness matrix
 NR = NOT READY, U = UNKNOWN. Evidence for each NR is stated under the table.
@@ -33,14 +34,14 @@ NR = NOT READY, U = UNKNOWN. Evidence for each NR is stated under the table.
 | DC-02 Stop event | SRC-01 | U | U | U | U | U | **NR** (1) | U | U | U | **NOT READY** |
 | DC-03 Maintenance | SRC-03 | U | U | U | U | U | U | U | U | U | **UNKNOWN** |
 | DC-04 Quality (optional) | SRC-04 | U (assumed) | U | U | U | U | U | U | U | U | **UNKNOWN** |
-| DC-05 Reference and definitions | SRC-06 | U | U | n/a | n/a | U | **NR** (2) | U | U | U | **NOT READY** |
-| DC-06 Coding sample | SRC-07 | not yet created | U | n/a | n/a | n/a | U | **NR** (3) | U | U | **NOT READY** |
+| DC-05 Reference and definitions | SRC-06 | U | U | U (code lists, calendar); n/a (definitions created in LC-06) | n/a | U | **NR** (2) | U | U | U | **NOT READY** |
+| DC-06 Coding sample | SRC-07 | not yet created | U | n/a | n/a | n/a | U | **NR (pending)** (3) | U | U | **NOT READY** |
 | DC-07 Existing reports (optional) | SRC-05 | U (assumed) | U | U | U | U | U | U | U | U | **UNKNOWN** |
 | DC-08 Metric result (output) | LC-09 | not yet created | U | n/a | n/a | n/a | **NR** (4) | U | U | U | **NOT READY** |
 
 1. **DC-02 semantics NOT READY.** Operators use inconsistent downtime reason codes across shifts (E-05, PROVIDED-FACT). The code meaning is not stable enough to compare stops until definitions and guidance are agreed and consistency is measured (MET-12).
 2. **DC-05 semantics NOT READY.** All metric definitions are PROPOSED and none agreed (Module 3; definition approver UNKNOWN, G-28). Planned/unplanned, scheduled time and good output are open (G-44).
-3. **DC-06 approval NOT READY.** Sampling stop records for re-coding needs recorded purpose, access and privacy approval (G-10, G-18, G-47). None exists.
+3. **DC-06 approval NOT READY (pending).** The approval has not been requested or given, so this is a pending critical dimension (rule 6), not a failed check. Sampling stop records for re-coding needs recorded purpose, access and privacy approval (G-10, G-18, G-47). None exists.
 4. **DC-08 semantics NOT READY (dependency).** A metric result cannot cite an agreed definition version while DC-05 has none (QR-05-2, QR-08-1).
 
 Result count: READY 0; PARTIALLY READY 0; NOT READY 4 (DC-02, DC-05, DC-06, DC-08); UNKNOWN 4 (DC-01, DC-03, DC-04, DC-07).
@@ -54,7 +55,7 @@ Result count: READY 0; PARTIALLY READY 0; NOT READY 4 (DC-02, DC-05, DC-06, DC-0
 | CB-4 | No agreed definitions for planned/unplanned, scheduled time, good output (G-28, G-44) | MET-01, 04, 05, 11, 20 | DERIVED from M3 | Agreed and versioned definitions in DC-05 | Definition approver (UNKNOWN) |
 | CB-5 | Read-only, one-way extraction not confirmed permitted (G-33) | Every feed | UNKNOWN | IT/OT security confirmation | IT/OT owner (UNKNOWN) |
 | CB-6 | Timestamp provenance and reliability unknown (G-13, G-42) | MET-04..07 | UNKNOWN (AH-04) | Compare sample with an independent record | Source owner (UNKNOWN) |
-| CB-7 | Purpose, consent and approval route for any shift- or role-level data not set (G-10, G-47) | DC-06, any shift analysis | OBSERVED-EVIDENCE: no approval exists | Recorded approval from privacy, labour and legal roles | Privacy owner (UNKNOWN) |
+| CB-7 | Purpose, consent and approval route for any shift- or role-level data not set (G-10, G-47); no minimum group size set for grouped shift or role results (G-51) | DC-06, any shift analysis | OBSERVED-EVIDENCE: no approval exists | Recorded approval from privacy, labour and legal roles | Privacy owner (UNKNOWN) |
 | CB-8 | Retention, residency and hosting rules unknown (G-35, G-48) | Any stored data | UNKNOWN | Policy confirmation before any store exists | Security/legal (UNKNOWN) |
 
 ## Metrics versus readiness

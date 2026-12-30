@@ -1,7 +1,7 @@
 # M5-03 Data Contract Drafts
 # purpose: Specify what each data object must contain and guarantee before any feed is built.
 # audience: FDE team, instructor, client data owners, security.
-# status: DRAFT v0.1 (2026-12-30). ALL CONTRACTS ARE PROPOSED (RECOMMENDATION). Field names are LOGICAL
+# status: DRAFT v0.2 (2026-12-30; fixes from 05_validation_review.md, see 06_change_log.md). ALL CONTRACTS ARE PROPOSED (RECOMMENDATION). Field names are LOGICAL
 #   names derived from M3 03_metric_dictionary.md and M4 DO-01..DO-09. They are NOT client fields.
 #   Every value marked UNKNOWN needs evidence from the source owner before the contract can be agreed.
 # evidence: E-05 (PROVIDED-FACT) for code inconsistency; everything else RECOMMENDATION or UNKNOWN.
@@ -16,8 +16,10 @@
 #   - shift is an attribute, but shift-level views stay blocked until K-02 is met (D-M2-03, D-M3-09)
 #   - sensitivity values are the team's risk view, not a client classification (G-10)
 #   - contract_status values: DRAFT, AGREED (none yet)
+#   - classification uses the proposed C1/C2/C3 scheme in 01_source_inventory.md (RECOMMENDATION; client scheme UNKNOWN)
+#   - small-group rule: no result grouped by shift or role is shown below min_group_size (value UNKNOWN, for the privacy owner, G-51), because shift plus resource plus time can single out a person
 
-version: 0.1
+version: 0.2
 contracts:
 
   - id: DC-01
@@ -29,7 +31,8 @@ contracts:
     purpose: Plan versus actual output, schedule adherence, speed and scheduled time per resource
     metrics: [MET-01, MET-02, MET-03, MET-09, MET-11, MET-20, MET-21]
     grain: one row per production run per resource (RECOMMENDATION; actual grain UNKNOWN, G-41)
-    keys: {primary: run_id, foreign: [resource_id], stability: UNKNOWN (G-45)}
+    keys: {primary: [run_id, resource_id], foreign: [], stability: "UNKNOWN (G-45)"}
+    key_question: Does one run use more than one resource? If never, key may be run_id alone (ask source owner, G-41)
     fields:
       - {name: run_id, type: string, required: true, semantics: unique run identifier, proposed: true}
       - {name: resource_id, type: string, required: true, semantics: line or machine the run uses, proposed: true}
@@ -53,6 +56,7 @@ contracts:
       - {id: QR-01-4, rule: closed runs have good_quantity present, severity: high}
       - {id: QR-01-5, rule: plan and actual run ids match; unmatched ids reported, severity: high}
     sensitivity: business-confidential
+    classification: C2
     residency: UNKNOWN (G-35)
     retention: UNKNOWN; for human review (G-48)
     versioning: contract version plus definition version (DC-05) stored with each load; no in-place edits
@@ -94,6 +98,8 @@ contracts:
       - {id: QR-02-7, rule: open stops older than an agreed age are flagged, severity: medium}
     known_quality_evidence: Operators use inconsistent downtime reason codes across shifts (E-05, PROVIDED-FACT). Extent UNKNOWN.
     sensitivity: may identify individuals through shift or role (G-10); no operator identity by design
+    classification: C3
+    min_group_size: "UNKNOWN (for the privacy owner, G-51); no result grouped by shift or role is shown below it"
     residency: UNKNOWN (G-35)
     retention: UNKNOWN; for human review (G-48)
     versioning: reason-code list version stored with every stop; raw code never overwritten; recoding recorded as new rows in DC-06, not edits
@@ -129,6 +135,7 @@ contracts:
       - {id: QR-03-3, rule: link rate to stops is reported; unlinked orders flagged, severity: high}
       - {id: QR-03-4, rule: work_type belongs to the agreed taxonomy, severity: high}
     sensitivity: low to medium
+    classification: C2
     residency: UNKNOWN (G-35)
     retention: UNKNOWN; for human review (G-48)
     versioning: contract version stored with each load
@@ -158,6 +165,7 @@ contracts:
       - {id: QR-04-1, rule: units_passed_first_time not greater than units_started, severity: critical}
       - {id: QR-04-2, rule: link rate to DC-01 runs is reported, severity: high}
     sensitivity: business-confidential
+    classification: C2
     residency: UNKNOWN (G-35)
     retention: UNKNOWN; for human review (G-48)
     versioning: contract version stored with each load
@@ -195,6 +203,7 @@ contracts:
       - {id: QR-05-3, rule: changes create a new version; past results are never rewritten, severity: critical}
     known_quality_evidence: Metric definitions are all PROPOSED (Module 3); reason-code semantics are inconsistent (E-05).
     sensitivity: low
+    classification: C1
     residency: UNKNOWN (G-35)
     retention: keep all versions for as long as results that cite them are kept (RECOMMENDATION; policy UNKNOWN)
     versioning: version per row; history never deleted
@@ -226,6 +235,8 @@ contracts:
       - {id: QR-06-1, rule: sample is random under the stated rule, severity: critical}
       - {id: QR-06-2, rule: agreement is reported with a chance-corrected measure, severity: high}
     sensitivity: sensitive until G-10 is cleared; roles only
+    classification: C3
+    min_group_size: "UNKNOWN (for the privacy owner, G-51); no result grouped by shift or role is shown below it"
     residency: UNKNOWN (G-35)
     retention: UNKNOWN; for human review (G-48)
     versioning: round id
@@ -255,6 +266,7 @@ contracts:
     quality_rules:
       - {id: QR-07-1, rule: definitions and periods aligned before comparison; mismatches reported not corrected, severity: high}
     sensitivity: business-confidential
+    classification: C2
     residency: UNKNOWN (G-35)
     retention: UNKNOWN; for human review (G-48)
     versioning: per comparison period
@@ -287,6 +299,8 @@ contracts:
       - {id: QR-08-1, rule: "result withheld, not estimated, when inputs fail critical rules", severity: critical}
       - {id: QR-08-2, rule: ratio of sums used for aggregates, severity: high}
     sensitivity: business-confidential
+    classification: C2
+    min_group_size: "UNKNOWN (for the privacy owner, G-51); no result grouped by shift or role is shown below it"
     residency: UNKNOWN (G-35)
     retention: UNKNOWN; for human review (G-48)
     versioning: definition version and contract version stored
