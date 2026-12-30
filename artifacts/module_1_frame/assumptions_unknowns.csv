@@ -1,0 +1,20 @@
+id,item,type,why_it_matters,validation_question,owner,status
+A-01,Output is the primary outcome and reliability is a driver,ASSUMPTION,Sets the outcome metric in Module 3,Do leaders see output or reliability as the goal?,FDE team,Open
+A-02,A production run is the natural unit of analysis,ASSUMPTION,Defines grain for delay and completion,How are runs defined and scheduled?,FDE team,Open
+A-03,Code inconsistency affects attribution not recording,ASSUMPTION,Determines whether data is missing or mislabelled,Are stops recorded but mislabelled or sometimes unrecorded?,FDE team,Open
+A-04,One organizational unit is in scope for the first pass,ASSUMPTION,Bounds discovery effort,Which sites and lines are in scope?,FDE team,Open
+H-01,Unplanned stops account for a material share of missed output,HYPOTHESIS,Primary candidate driver,Do missed runs show more unplanned stop time?,FDE team,Open
+H-02,Delays and interruptions have different mechanisms,HYPOTHESIS,Changes intervention choice,Can start lag be separated from in-run stops?,FDE team,Open
+H-03,Inconsistent codes hide the true planned/unplanned and cause split,HYPOTHESIS,Limits any downtime analysis,Does re-coding disagree with original coding?,FDE team,Open
+H-04,Variation differs by line shift product or time,HYPOTHESIS,Guides where to focus,Do segments differ after code validation?,FDE team,Open
+H-05,Leaders lack one trusted view because definitions and records differ,HYPOTHESIS,Core of the stated request,Do existing reports disagree for the same period?,FDE team,Open
+G-01,Which production target is missed and by how much,UNKNOWN,Core symptom undefined,Which target at what grain and period and actual vs target?,UNKNOWN,Open
+G-02,Who the leaders are and what decision they need to make,UNKNOWN,Defines primary user and decision,Who asked and what would change?,UNKNOWN,Open
+G-03,Scope: plants lines products,UNKNOWN,System boundary,One site or several and which lines?,UNKNOWN,Open
+G-04,Process owner(s) for production maintenance and planning,UNKNOWN,Accountability for change,Who owns output and reliability end to end?,UNKNOWN,Open
+G-05,Time period and trend of the miss,UNKNOWN,Chronic vs emerging,Since when and how has it moved?,UNKNOWN,Open
+G-06,Operational meaning of delay and unexpected interruption,UNKNOWN,Brief may conflate mechanisms,What event ends a run late and what is unexpected?,UNKNOWN,Open
+G-07,Extent and nature of reason-code inconsistency,UNKNOWN,Stated but unscoped,Is there a code list definitions training or audit?,UNKNOWN,Open
+G-08,Regulatory labour safety budget and timeline constraints,UNKNOWN,Bounds feasible interventions,What cannot change?,UNKNOWN,Open
+G-09,Reports and KPIs leadership uses today,UNKNOWN,Avoid duplicating or contradicting existing views,What do leaders look at now?,UNKNOWN,Open
+G-10,Privacy and access rules for operator- and shift-level data,UNKNOWN,Operator data may be personal data,Who may see it and for what purpose?,UNKNOWN,Open
