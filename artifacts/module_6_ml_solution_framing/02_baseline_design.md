@@ -3,7 +3,7 @@
 - **Purpose:** Define credible baselines that any analytical task must beat, and how they will be measured on the same windows as a model.
 - **Audience:** FDE team, instructor, client analytics and operations owners.
 - **Decision supported:** Whether a model adds anything over what people or simple rules already do.
-- **Status:** DRAFT v0.1 (2026-12-30). **No baseline has been measured.** Designs only.
+- **Status:** DRAFT v0.2 (2026-12-30; fixes from `05_validation_review.md`, see `06_change_log.md`). **No baseline has been measured.** Designs only.
 - **Owner:** FDE team. Baseline data owner: UNKNOWN.
 - **Evidence:** None quantitative. Module 3 baseline register: all UNKNOWN.
 - **Assumptions:** A-17.
@@ -41,7 +41,7 @@ Current MET-12 and MET-13 before any rule or guidance change (Module 3 baseline 
 | Metric | Those in `04_` (business-linked) |
 | Result | UNKNOWN until measured |
 | Uncertainty | Interval from temporal resampling |
-| Verdict | Model adds value only if it beats BL-2 and BL-3 at the agreed alert capacity and net benefit is positive using private costs |
+| Verdict | Model adds value only if it beats the best of BL-0 to BL-3 at the agreed alert capacity and net benefit is positive using private costs. If BL-0 cannot be measured (current practice is informal), it is described from interviews, marked qualitative, and the comparison is made against BL-1 to BL-3 with that limit stated in the report |
 
 ## Gaps
 All baseline values. Even the data fields BL-2 and BL-3 need (entry time, work type) are not yet contract-ready (G-62).

@@ -9,7 +9,7 @@ G-58,Who acts on alerts with what capacity and tolerance for false alarms,UNKNOW
 G-59,Model governance: approver owner retraining owner safety and regulatory constraints,UNKNOWN,Operational acceptance,Who approves and owns a model and its changes?,UNKNOWN,Open
 G-60,Whether process or condition signals exist and may be used (SCADA is a lead only),UNKNOWN,Feature availability,What signals exist and at what latency?,UNKNOWN,Open
 G-61,Regime changes in history: product mix maintenance policy equipment changes,UNKNOWN,Validation split design,What changed and when?,UNKNOWN,Open
-G-62,Entry time of each record (when recorded not only when the event happened),UNKNOWN,Needed to rebuild what was known at prediction time; absent from Module 5 contracts DC-01 to DC-03,Do sources store entry time and edit history?,UNKNOWN,Open
+G-62,Entry time of each record and time the planned or unplanned class was set or changed (when recorded not only when the event happened),UNKNOWN,Needed to rebuild what was known at prediction time; absent from Module 5 contracts DC-01 to DC-03,Do sources store entry time and edit history?,UNKNOWN,Open
 C-20,DEC-05 implies in-run signals but batch is the default,UNKNOWN,Prediction timing,Prefer batch-supported prediction times; defer in-run,FDE team,Open
 C-21,Facilitator suggests prediction but the brief says not prescribed,UNKNOWN,Risk of solutioneering,Frame prediction as one candidate among rules and no-ML options,FDE team,Open
 C-22,Cause-of-stop labels rest on inconsistent codes (E-05),UNKNOWN,A model would learn the inconsistency,Do not predict cause; fix definitions first,FDE team,Open

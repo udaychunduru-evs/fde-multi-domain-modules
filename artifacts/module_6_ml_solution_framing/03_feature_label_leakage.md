@@ -3,7 +3,7 @@
 - **Purpose:** State candidate features and the label for AT-04, whether each would be available at prediction time T, and the leakage checks that must pass before any training.
 - **Audience:** FDE team, instructor, client analytics owner.
 - **Decision supported:** Which inputs may be used, which are forbidden, and how leakage will be detected.
-- **Status:** DRAFT v0.1 (2026-12-30). **All features are HYPOTHESIS.** None has been tested or shown to carry signal. The register is `feature_label_register.csv`.
+- **Status:** DRAFT v0.2 (2026-12-30; fixes from `05_validation_review.md`, see `06_change_log.md`). **All features are HYPOTHESIS.** None has been tested or shown to carry signal. The register is `feature_label_register.csv`.
 - **Owner:** FDE team. Analytics owner: UNKNOWN.
 - **Evidence:** Module 5 contracts (DERIVED field availability); E-05 for label risk. No data.
 - **Assumptions:** A-13 (linkable records), A-14.
@@ -20,7 +20,17 @@
 | Not used as target | The cause code (C-22); duration of stop (separate task, not framed) |
 | Label fixed | Only after the window plus a delay for late entries; revisions are tracked |
 
-## Candidate features (summary; full list in the CSV)
+## Label for AT-03 (forecast of output)
+| Item | Specification |
+|---|---|
+| Name | LB-02 Good quantity of a run as a share of planned quantity (or the absolute gap), known after the run closes |
+| Source | DC-01 (`good_quantity`, `planned_quantity`, `closed_flag`) under agreed definitions of good output (G-28) |
+| Prediction time | Before run release (batch-supported) |
+| Features | Plan and schedule data known at that time (FH-06, FH-07), recent resource performance (FH-09); the forecast variants are HYPOTHESIS and share the leakage checks LK-1..LK-10 |
+| Risks | Good output definition not agreed; late closure of runs; plan revised after release |
+| Baselines | BL-F0..BL-F2 (`02_`) |
+
+## Candidate features for AT-04 (summary; full list in the CSV)
 | FH | Feature idea | Contract field | Available at T? | Note |
 |---|---|---|---|---|
 | FH-01 | Count of unplanned stops at the resource in the last N days | DC-02 | Yes, if entries are recorded before T (needs entry time) | N UNKNOWN |
@@ -55,13 +65,13 @@
 | LK-4 | Aggregates (rates, averages) use only data before T | Recompute at each T | Aggregation leakage (FX-5) |
 | LK-5 | Train and test windows are separated by at least horizon plus label delay | Gap rule in `04_` | Overlap between train and test |
 | LK-6 | The same resource-time never appears in train and test via overlapping windows | Check window overlap | Duplicate leakage |
-| LK-7 | Backfilled or corrected records do not alter history seen at T | Compare as-of data with final data; quantify differences | Hindsight leakage |
+| LK-7 | Backfilled or corrected records, and late assignment of the planned or unplanned class, do not alter history seen at T | Compare as-of data with final data; quantify differences | Hindsight leakage |
 | LK-8 | A feature with implausibly high predictive power is investigated before it is trusted | Single-feature checks; inspect top features | Hidden leak, or a proxy for the label |
 | LK-9 | Definition-version changes do not cross the train and test boundary unflagged | Check DC-05 version per window | Label drift mistaken for performance |
 | LK-10 | No feature is a proxy for operator or shift identity | Review of high-cardinality and time-of-day features | Privacy breach by proxy |
 
 ## Data requirements surfaced (feed back to Module 5)
-1. **Entry time per record** in DC-01, DC-02 and DC-03 (G-62). Without it, LK-1 and LK-7 cannot be tested.
+1. **Entry time per record and class-assignment time** (when planned or unplanned was set or changed) in DC-01, DC-02 and DC-03 (G-62). Without it, LK-1 and LK-7 cannot be tested.
 2. **Product or run type** if FH-10 is to be considered (not in DC-01).
 3. **Work order status history** as of a time (FH-05).
 These are change requests for a later Module 5 version, not edits made here (D-M6-05).

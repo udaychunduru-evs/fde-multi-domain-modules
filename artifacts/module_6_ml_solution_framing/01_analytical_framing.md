@@ -3,7 +3,7 @@
 - **Purpose:** Decide which analytical approach fits each candidate task (descriptive, rules, forecasting, prediction, classification, optimisation), whether ML is justified, and what a prediction task would have to specify.
 - **Audience:** FDE team, instructor, sponsor.
 - **Decision supported:** Whether to start any modelling, which task to frame first, and what must be true before modelling begins.
-- **Status:** DRAFT v0.1 (2026-12-30). **Recommendation: no ML now.** Everything below is RECOMMENDATION or HYPOTHESIS.
+- **Status:** DRAFT v0.2 (2026-12-30; fixes from `05_validation_review.md`, see `06_change_log.md`). **Recommendation: no ML now.** Everything below is RECOMMENDATION or HYPOTHESIS.
 - **Owner:** FDE team. Analytical owner, business owner: UNKNOWN (G-38, G-59).
 - **Evidence:** E-05 (PROVIDED-FACT), E-07 (HYPOTHESIS); Module 5 readiness (DERIVED); no event data.
 - **Assumptions:** A-16, A-17.
@@ -15,7 +15,7 @@
 |---|---|---|---|---|---|---|
 | AT-01 | Trusted measurement and reporting of runs, stops, maintenance | Descriptive analytics | DEC-01..DEC-07 | Clear view (E-04); fewer report disputes | DC-01..DC-05 | **Do now (Modules 3 to 5).** Not ML. |
 | AT-02 | Coding rules and consistency checks (definitions, "other" share, validity checks) | Rules | DEC-06 | Consistent codes (E-05) so labels become usable | DC-02, DC-05, DC-06 | **Do now.** Rules and sampling; no model. |
-| AT-03 | Forecast of good output per run or period against plan | Forecasting | DEC-01, DEC-02 | Better targets and plans | DC-01, DC-05 | **Later, conditional.** Baseline is the plan itself. |
+| AT-03 | Forecast of good output per run or period against plan | Forecasting | DEC-01, DEC-02 | Better targets and plans | DC-01, DC-05 | **Later, conditional.** Baseline is the plan itself. Target and error metrics specified in `03_` (LB-02) and `04_` (EV-F1..F3); parameters UNKNOWN. |
 | AT-04 | Risk of unplanned stop at a resource in a coming window | Prediction (binary classification of a window) | DEC-03, DEC-04, DEC-05 | Earlier attention to at-risk resources | DC-01..DC-03, DC-05 | **Later, conditional.** Frame fully (below); do not build. |
 | AT-05 | Suggest a reason code to the operator at entry | Classification | DEC-06 | Faster coding | DC-02, DC-05 | **Not justified.** Labels are the known problem (E-05, C-22). |
 | AT-06 | Schedule or maintenance optimisation | Optimisation | DEC-02, DEC-04 | Better sequence | Needs constraints and costs | **Not considered.** No constraint model, cost model or data. |
@@ -53,7 +53,8 @@ Only information recorded **at or before T** may be used. The label is read afte
 | Business outcome | Fewer or shorter unplanned stops at the limiting resource (M1 outcome; value via ROI model, private) | RECOMMENDATION |
 | User and decision | Supervisor and maintenance planner; DEC-03, DEC-04, DEC-05 | HYPOTHESIS |
 | Analytical type | Binary classification of a resource-window; a ranked risk list | RECOMMENDATION |
-| Unit of prediction | One resource per window (for example a resource-day or the window starting at run release) | HYPOTHESIS; window length UNKNOWN |
+| Unit of prediction | **Primary (V1):** one resource per window that starts at run release and covers the run's planned duration. **Variant (V2):** one resource per day, for ranking maintenance attention. Window length UNKNOWN | HYPOTHESIS |
+| Link to decisions | V1 supports DEC-05: the risk of a run is the highest window risk among the resources it uses (a derived rule, to be tested). V2 supports DEC-03 and DEC-04 (ranking attention, balancing reactive and preventive work). Each variant is evaluated separately | HYPOTHESIS |
 | Prediction time T | Batch-supported time before the window (run release or daily cut-off). Not in-run (C-20) | RECOMMENDATION |
 | Target | At least one unplanned stop of at least D minutes at the resource within horizon H after T. D and H UNKNOWN (G-54, G-55) | HYPOTHESIS |
 | Label window | From T to T + H; label fixed after an extra delay for late entries (G-62) | RECOMMENDATION |
@@ -71,7 +72,7 @@ All must be met and recorded with evidence; none is met today.
 |---|---|---|---|
 | EC-1 | Metric definitions agreed and versioned (planned/unplanned, scheduled time) | DC-05 rows AGREED | NOT MET (CB-4) |
 | EC-2 | Coding consistency measured and judged adequate by the process owner | MET-12 result and owner sign-off | NOT MET (CB-3) |
-| EC-3 | Stop and run data readiness at least PARTIALLY READY for the needed fields, incl. entry time per record | Re-rated Module 5 matrix | NOT MET |
+| EC-3 | Stop and run data readiness at least PARTIALLY READY for the needed fields, incl. entry time per record and class-assignment time (not in the approved Module 5 contracts; request D-M6-05, G-62) | Re-rated Module 5 matrix after a later Module 5 version | NOT MET |
 | EC-4 | Event base rate and count of labelled windows known and enough for temporal validation | Count from masked history; minimum agreed with the analytics owner | NOT MET (G-56) |
 | EC-5 | Baselines B0 to B2 measured on the same windows | `02_` results | NOT MET |
 | EC-6 | Intervention window and action named, with an owner who agrees to act | Written confirmation (G-52, G-58) | NOT MET |

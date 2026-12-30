@@ -18,3 +18,4 @@ FX-3,excluded,Values recorded after T,Includes stop_end actual_end good_quantity
 FX-4,excluded,Target stop reason code duration work order,Post-outcome information,DC-02; DC-03,n/a,n/a,LK-2,n/a,Excluded,Leakage
 FX-5,excluded,Metric results over period including label window,Aggregation leakage,DC-08,n/a,n/a,LK-4,n/a,Excluded,Leakage
 FX-6,excluded,Combinations that single out a person,Identity by combination,DC-02,n/a,n/a,LK-10,n/a,Excluded,G-51
+LB-02,label,Good quantity as share of planned quantity per run,Continuous label for output forecast (AT-03),DC-01,n/a,Medium (late closure and plan revisions),LK-1; LK-3; LK-5,HYPOTHESIS,Open,Definition of good output not agreed (G-28)
