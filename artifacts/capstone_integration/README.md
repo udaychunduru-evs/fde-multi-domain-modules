@@ -30,7 +30,8 @@ Approved files keep their "DRAFT v0.2" status lines on purpose; this table is th
 | 04_phased_recommendation.md | Phases 0 to 4 with gates, exit evidence and stop rules |
 | traceability_matrix.csv | Outcome to approval for DEC-01..DEC-08 |
 | accepted_gaps_ledger.csv | AG-01..AG-14 with status |
-| decision_log.csv | D-CAP-01..D-CAP-05 |
+| decision_log.csv | D-CAP-01..D-CAP-06 |
+| rendered_diagrams/ | SVG and PNG of all 14 Mermaid diagrams, with README (AG-10 closed) |
 | 05_validation_review.md | Validation review of v0.1 (no blocker; 1 new HIGH, 6 MEDIUM, 4 LOW) |
 | 06_change_log.md | v0.1 to v0.2 changes |
 | consolidated_evidence_register.csv | E-01..E-18 |

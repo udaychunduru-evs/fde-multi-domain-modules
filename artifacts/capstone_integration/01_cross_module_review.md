@@ -53,7 +53,7 @@
 | X-M2 | MEDIUM | **Six copies of the evidence register.** One entry (E-07) had a stale status ("Reassess in Module 6") in every copy; Module 6 has reassessed it. Registers also differ in which E-ids they hold. | M1 to M6 CSVs | The consolidated registers here supersede the copies; E-07 status is refreshed there with this note. Module copies remain as dated snapshots. |
 | X-M3 | MEDIUM | **Placeholders in the Module 3 seed traceability.** `traceability_seed.csv` still reads "Module 4", "Module 5", "Module 6" for components, contracts and analytical tasks. | M3 | Superseded by `traceability_matrix.csv`; note in the next Module 3 change log if the team wants. |
 | X-M4 | MEDIUM | **Gate approvals have no recorded approver identity or instructor sign-off.** All six gate rows say "User (approver identity/role not recorded; instructor sign-off UNKNOWN)". | Decision logs | Record approver and date if the engagement requires it. |
-| X-M5 | MEDIUM | **Fourteen Mermaid diagrams were never rendered.** Syntax faults would appear only in front of an audience (carried L-04). | M1 to M6 | Preview all in a Mermaid viewer before delivery; no renderer is installed here. |
+| X-M5 | MEDIUM (closed v0.3) | **Fourteen Mermaid diagrams were never rendered; now rendered, no syntax error.** Syntax faults would appear only in front of an audience (carried L-04). | M1 to M6 | Preview all in a Mermaid viewer before delivery; no renderer is installed here. |
 | X-M6 | MEDIUM | **Metrics MET-16 to MET-19 have no data path.** MET-16 (guardrails) is undefined; MET-17 to MET-19 are offline value inputs. | M3, M4, M5 | Define MET-16 with safety and quality owners (Ask Q15); route MET-17 to MET-19 through the private finance route (D-M3-07, DR-11). |
 | X-M7 | MEDIUM | **The value case is blank by design.** Any number quoted from the ROI model would be invented. The executive readout must not state benefit, cost, payback or ROI. | M3, readout | Keep inputs private; re-run `roi_calc.py` only on client-supplied private values. |
 | X-L1 | LOW | **ID series start mid-sequence.** C-01..C-05 are absent (contradictions began at C-06 in Module 2); no collisions among 141 unique ids. | Registers | Note only; no action. |
@@ -90,7 +90,7 @@ Review-local "L-" numbers restart in every module review (for example L-03 is "M
 | AG-07 | Architecture feasibility unproven (H-R7) | M4 | M4 gate | Open | Source walkthrough (Q4) |
 | AG-08 | Contracts and ratings unvalidated (H-R8) | M5 | M5 gate | Open | Masked samples and re-rating |
 | AG-09 | No analytical claim testable (H-R9) | M6 | M6 gate | Open | EC-1..EC-10 |
-| AG-10 | Mermaid diagrams not rendered (M1 L-03, M2 L-03, M3 L-04, M4 L-04, M5 L-04, M6 L-03) | M1 to M6 | each gate | Open | Viewer preview |
+| AG-10 | Mermaid diagrams not rendered (M1 L-03, M2 L-03, M3 L-04, M4 L-04, M5 L-04, M6 L-03) | M1 to M6 | each gate | **Closed** 2026-12-30: 14 of 14 rendered (`rendered_diagrams/`) | Viewer preview done |
 | AG-11 | Duplicate register copies (M2 L-04, M4 L-06, M5 L-06, M6 L-04) | M2, M4 to M6 | M4 to M6 gates | **Addressed** by the consolidated registers; module copies remain as snapshots | This capstone |
 | AG-12 | No data-classification scheme (M4 L-05) | M4 | M4 gate | **Closed on the team side** by Module 5 v0.2 (proposed C1 to C3); client scheme still UNKNOWN | Q11, G-34, G-35 |
 | AG-13 | Only one material flow registered (M5 L-03) | M5 | M5 gate | Open | Add FL-15a and FL-15b if wanted |

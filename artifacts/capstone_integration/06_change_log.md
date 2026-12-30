@@ -25,3 +25,7 @@
 | Carried H-R items | Not changed; accepted gaps (AG-01 to AG-09). | none |
 
 Status lines updated to v0.2 in changed files. `05_validation_review.md` is left as the v0.1 record.
+
+## v0.3 note (2026-12-30): Mermaid rendered, AG-10 closed
+After approval (tag `capstone-v0.2-approved`), all 14 Mermaid diagrams in Modules 1 to 6 were parsed and rendered (Mermaid 10.9.3, headless Chrome). All parsed without error. Copies are in `rendered_diagrams/` with a README. Changes: `accepted_gaps_ledger.csv` AG-10 set to Closed with evidence, `01_cross_module_review.md` AG-10 row and finding X-M5 updated, decision D-CAP-06 added. Module files were not changed. Residual: the M4 context diagram has a minor label placement flaw (see the rendered README); rendering in the team's own viewer is untested.
+
