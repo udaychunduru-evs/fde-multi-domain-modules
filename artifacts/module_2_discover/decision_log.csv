@@ -4,3 +4,4 @@ D-M2-02,Meet the Module 2 gate through explicit gaps until client discovery is p
 D-M2-03,No shift or operator comparison and no training design before coding is validated,Compare now / defer,Provided in the facilitator complication (K-02),11_constraint_analysis.md K-02,FDE team,2026-12-30,Proposed - awaiting team confirmation
 D-M2-04,Record stakeholders by role not by name,Names / roles,Privacy; names unknown,02_stakeholder_map.md,FDE team,2026-12-30,Proposed - awaiting team confirmation
 D-M2-05,Module 2 exit gate approval,Approve / approve with accepted gaps / reject,Instructor or team decision required,this folder,UNKNOWN (instructor/team),,Pending
+D-M2-06,Rename data requests to DR-n and capabilities to CAP-n to avoid ID collisions with loops (R1..R3) and contradictions (C-01..C-08),Keep / rename,Ambiguous IDs hinder traceability,12_validation_review.md M-02,FDE team,2026-12-30,Proposed - awaiting team confirmation

@@ -3,7 +3,7 @@
 - **Purpose:** Define how the team will validate how work happens and where constraints may sit.
 - **Audience:** FDE team, instructor, client sponsor (once identified).
 - **Decision supported:** What evidence to collect, from whom, in what order, and when Module 2 is sufficiently validated.
-- **Status:** DRAFT v0.1 (2026-12-30). Plan content is RECOMMENDATION. Dates and durations are not set (UNKNOWN).
+- **Status:** DRAFT v0.2 (2026-12-30; see 13_change_log.md). Plan content is RECOMMENDATION. Dates and durations are not set (UNKNOWN).
 - **Owner:** FDE team. Client sponsor: UNKNOWN (G-02).
 - **Evidence references:** `00_input_gap_analysis.md`; Module 1 H-01..H-05, G-01..G-10.
 
@@ -47,16 +47,17 @@ Each links to a Module 1 hypothesis (H-) or a process hypothesis (PH-) in `06_jo
 ## 5. Data and document request list
 | # | Request | Purpose | Owner | Sensitivity |
 |---|---|---|---|---|
-| R-1 | Production target definition and recent plan vs actual, masked, at run grain | O-1, O-2 | UNKNOWN | Business-confidential |
-| R-2 | Downtime reason-code list, definitions, training material, if any | O-3 | UNKNOWN | Low to medium |
-| R-3 | Masked stop records with code, line, shift, timestamps | O-3 | UNKNOWN | Operator/shift data may be personal (G-10) |
-| R-4 | Maintenance work-order samples, masked | O-4 | UNKNOWN | Medium |
-| R-5 | Current performance reports used by leaders | H-05, G-09 | UNKNOWN | Business-confidential |
-| R-6 | Organization chart or role list for production, maintenance, planning | Stakeholder map | UNKNOWN | May contain names; use roles |
-| R-7 | Shift calendar and handover practice description | G-11 | UNKNOWN | Low |
+| DR-1 | Production target definition and recent plan vs actual, masked, at run grain | O-1, O-2 | UNKNOWN | Business-confidential |
+| DR-2 | Downtime reason-code list, definitions, training material, if any | O-3 | UNKNOWN | Low to medium |
+| DR-3 | Masked stop records with code, line, shift, timestamps | O-3 | UNKNOWN | Operator/shift data may be personal (G-10) |
+| DR-4 | Maintenance work-order samples, masked | O-4 | UNKNOWN | Medium |
+| DR-5 | Current performance reports used by leaders | H-05, G-09 | UNKNOWN | Business-confidential |
+| DR-6 | Organization chart or role list for production, maintenance, planning | Stakeholder map | UNKNOWN | May contain names; use roles |
+| DR-7 | Shift calendar and handover practice description | G-11 | UNKNOWN | Low |
 
 ## 6. Privacy, access, consent
 - Use roles, not names, in notes. Use masked or synthetic records only.
+- Raw interview notes and observation records stay outside this repository in client-approved storage. Only anonymised, role-level summaries are committed. Retention of raw notes is UNKNOWN and is agreed in Phase 0.
 - Operator- and shift-level observations can identify individuals. Purpose, consent, access, residency and retention are UNKNOWN and need human review before collecting (G-10, G-18).
 - Interviews are voluntary; findings are not to be used to evaluate individuals (see guide opening statement).
 - The M1 complication says to validate definitions and coding practice **before training or comparing performance**. This plan follows it: no shift or operator comparison until definitions are agreed.

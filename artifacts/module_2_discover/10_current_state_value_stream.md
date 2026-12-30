@@ -3,7 +3,7 @@
 - **Purpose:** Frame the run's value stream so waiting, processing, rework and information delays can be measured, without asserting any value.
 - **Audience:** FDE team, instructor.
 - **Decision supported:** What to measure in Module 3 and where delay or waste may sit.
-- **Status:** DRAFT v0.1 (2026-12-30). **Structure only. Every time, volume, queue and rate is UNKNOWN.** Value-added classification is not assigned.
+- **Status:** DRAFT v0.2 (2026-12-30; see 13_change_log.md). **Structure only. Every time, volume, queue and rate is UNKNOWN.** Value-added classification is not assigned.
 - **Owner:** FDE team. Process owner: UNKNOWN.
 - **Evidence references:** `06_journey_map.md` (steps S-01..S-09, all UNVALIDATED); E-03, E-05.
 
@@ -12,11 +12,11 @@ Two flows are tracked: the **physical flow** of a run (S-02 to S-07) and the **i
 ## Value stream diagram
 ```mermaid
 flowchart LR
-  A["S-02 Schedule and release<br/>PT UNKNOWN | WT UNKNOWN"] --> B["S-03 Start and run<br/>PT UNKNOWN | WT UNKNOWN"]
-  B --> C["S-07 Close run<br/>PT UNKNOWN | WT UNKNOWN"]
-  B -.->|"stop"| D["S-04/S-05 Stop and repair<br/>PT UNKNOWN | WT UNKNOWN"]
+  A["S-02 Schedule and release<br/>PT UNKNOWN / WT UNKNOWN"] --> B["S-03 Start and run<br/>PT UNKNOWN / WT UNKNOWN"]
+  B --> C["S-07 Close run<br/>PT UNKNOWN / WT UNKNOWN"]
+  B -.->|"stop"| D["S-04/S-05 Stop and repair<br/>PT UNKNOWN / WT UNKNOWN"]
   D -.->|"restart"| B
-  D -.->|"information"| E["S-06 Code and record<br/>PT UNKNOWN | WT UNKNOWN"]
+  D -.->|"information"| E["S-06 Code and record<br/>PT UNKNOWN / WT UNKNOWN"]
   E -.-> F["S-08 Report<br/>latency UNKNOWN"]
   F -.-> G["S-09 Decide and act<br/>latency UNKNOWN"]
   G -.->|"re-plan"| A

@@ -2,7 +2,7 @@ Discovery plan, stakeholder map, personas, journey, capability map, SIPOC, depen
 
 Save editable artifacts here. Label drafts and preserve approved versions.
 
-## Index (Module 2, DRAFT v0.1, gate approval pending)
+## Index (Module 2, DRAFT v0.2, gate approval pending)
 No client workflow evidence exists yet. All process content is HYPOTHESIS; the gate can currently be met only through explicit gaps (see 00_input_gap_analysis.md section 1).
 
 | File | Content |
@@ -19,6 +19,10 @@ No client workflow evidence exists yet. All process content is HYPOTHESIS; the g
 | 09_dependency_map.md | Dependency Map (all SUSPECTED) |
 | 10_current_state_value_stream.md | Current-State Value Stream (all timings UNKNOWN) |
 | 11_constraint_analysis.md | Constraint Analysis |
-| evidence_register.csv | Carried forward E-01..E-08 plus E-09, E-10 |
+| evidence_register.csv | Carried forward E-01..E-08 (M1 file is source of truth) plus E-09, E-10 |
 | assumptions_unknowns.csv | New hypotheses (PH-, PC-) and unknowns (G-11..G-20, C-06..C-08) |
 | decision_log.csv | Module 2 decisions (D-M2-xx) |
+| 12_validation_review.md | Validation review of v0.1 (kept as issued) |
+| 13_change_log.md | v0.1 to v0.2 change log |
+
+Note: `module_1_frame/evidence_register.csv` is the source of truth for E-01..E-08 until changed; the copy in this folder is carried forward for convenience.

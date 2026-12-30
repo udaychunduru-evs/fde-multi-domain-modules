@@ -24,3 +24,13 @@ G-20,Quality and rework recording and link to runs,UNKNOWN,Edge item from bounda
 C-06,Established processes vs actual practice may differ,UNKNOWN,Documented vs real process,Compare documents with observation,FDE team,Open
 C-07,Shift differences in coding may be confounded by line product or staffing,UNKNOWN,Avoid false attribution to shifts,Check confounders before comparing shifts,FDE team,Open
 C-08,Run as unit of analysis is unverified (A-02),ASSUMPTION,Grain,Test in G-12,FDE team,Open
+VS-1,Waiting for repair is a material source of delay (S-04 to S-05),HYPOTHESIS,Candidate waste location,Do stop-to-response intervals from records show waits?,FDE team,Open
+VS-2,Waiting for schedule or material delays starts (S-02 S-03),HYPOTHESIS,Candidate waste location,Do late-start intervals show waits?,FDE team,Open
+VS-3,Re-coding correcting or reconciling records consumes effort (S-06 S-08),HYPOTHESIS,Candidate waste location,Is correction or reconciliation observed?,FDE team,Open
+VS-4,Reporting latency delays leaders' view (S-06 to S-08),HYPOTHESIS,Candidate waste location,What is the gap between event timestamp and report availability?,FDE team,Open
+VS-5,Rework is not linked to runs (S-07),HYPOTHESIS,Candidate waste location,Are rework records tied to run identifiers?,FDE team,Open
+PQ-1,Which runs miss plan and by how much,HYPOTHESIS,Problem question linked to H-01 and H-04,Is run-level plan vs actual available and valid?,FDE team,Open
+PQ-2,Share of lost output by delay interruption slow running or quality loss is estimable,HYPOTHESIS,Problem question linked to H-01 and H-02,Can loss be classified with validated definitions?,FDE team,Open
+PQ-3,Same stops are coded inconsistently,HYPOTHESIS,Problem question linked to H-03,Does a re-coding sample disagree with the original codes?,FDE team,Open
+PQ-4,Leaders' existing reports disagree for the same period,HYPOTHESIS,Problem question linked to H-05,Do reports for one period agree?,FDE team,Open
+PQ-5,Stop information flows into maintenance and back into planning as hypothesised,HYPOTHESIS,Problem question linked to R1 and R2,Does a process trace confirm the flow?,FDE team,Open

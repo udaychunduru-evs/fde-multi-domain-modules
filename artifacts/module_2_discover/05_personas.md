@@ -3,7 +3,7 @@
 - **Purpose:** Summarise the main roles' goals, information needs and likely friction, to guide interviews and later design.
 - **Audience:** FDE team, instructor.
 - **Decision supported:** Which users' needs Module 3 decisions and KPIs must serve.
-- **Status:** DRAFT v0.1 (2026-12-30). **Every persona is a HYPOTHESIS built from role names only.** No person was interviewed. These are not real individuals and contain no names, quotes, demographics, headcount or pain points taken from anyone.
+- **Status:** DRAFT v0.2 (2026-12-30; see 13_change_log.md). **Every persona is a HYPOTHESIS built from role names only.** No person was interviewed. These are not real individuals and contain no names, quotes, demographics, headcount or pain points taken from anyone.
 - **Owner:** FDE team.
 - **Evidence references:** `02_stakeholder_map.md`, E-02, E-04, E-05.
 
@@ -13,7 +13,7 @@ How to read: each persona lists what the brief supports (PF) and what is a hypot
 | Attribute | Content | Label |
 |---|---|---|
 | Role | Leader who asked for a clearer view of output and reliability | PF, E-04 |
-| Goal | Meet production targets | PF, E-01 (target UNKNOWN) |
+| Goal | Meet production targets | HY, inferred from E-01 (which states only that targets are missed; target UNKNOWN) |
 | Decisions | Which decisions they take on this view | UNKNOWN (G-02) |
 | Information needs | A trusted, consistent view of factors affecting output and reliability | PF E-04; "consistent/trusted" is HY (H-05) |
 | Likely friction | Reports that disagree or rely on inconsistent codes | HY (H-03, H-05) |

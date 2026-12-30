@@ -3,7 +3,7 @@
 - **Purpose:** Separate confirmed constraints from suspected ones and define how a limiting constraint on output would be identified.
 - **Audience:** FDE team, instructor, sponsor.
 - **Decision supported:** What limits feasible interventions (constraints on the project) and what may limit output (constraints in the process).
-- **Status:** DRAFT v0.1 (2026-12-30). **No process bottleneck is identified or claimed.**
+- **Status:** DRAFT v0.2 (2026-12-30; see 13_change_log.md). **No process bottleneck is identified or claimed.**
 - **Owner:** FDE team. Constraint owners: UNKNOWN.
 - **Evidence references:** business_problem.md instructions; E-05; G-08, G-10, G-18.
 
@@ -12,8 +12,8 @@
 |---|---|---|---|---|
 | K-01 | Do not infer root causes, systems, owners, data quality, KPIs or architecture from the brief | PROVIDED-FACT | business_problem.md, participant instruction | Evidence must come from discovery |
 | K-02 | Validate definitions and coding practices before training or comparing performance | PROVIDED-FACT | business_problem.md, E-05 text | No shift or operator comparison, no training design, before coding is validated |
-| K-03 | Synthetic or masked data only; no PII, credentials or confidential data in the repo | PROVIDED-FACT | CLAUDE.md | Record-level work needs masked extracts |
-| K-04 | Purpose, consent, access, residency and retention for operator/shift data need human review | RECOMMENDATION | CLAUDE.md privacy rule; G-10 | Gate before sampling records |
+| K-03 | Synthetic or masked data only; no PII, credentials or confidential data in the repo | PROVIDED-FACT | project instruction (CLAUDE.md) | Record-level work needs masked extracts |
+| K-04 | Purpose, consent, access, residency and retention for operator/shift data need human review | PROVIDED-FACT | project instruction (CLAUDE.md privacy rule); open items G-10 | Gate before sampling records |
 | K-05 | Safety, labour, regulatory, budget, timeline and change-freeze limits | UNKNOWN | G-08 | May restrict observation and interventions |
 | K-06 | Access to people and shifts for interviews and observation | UNKNOWN | G-18 | Blocks primary evidence |
 

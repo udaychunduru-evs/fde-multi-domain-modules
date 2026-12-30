@@ -3,14 +3,14 @@
 - **Purpose:** Replace the vague brief with a precise statement that separates fact, gap and hypothesis, and contains no embedded solution.
 - **Audience:** Sponsor, FDE team, instructor.
 - **Decision supported:** Agreement on what problem Module 3 will quantify.
-- **Status:** DRAFT v0.1 (2026-12-30). Contains bracketed placeholders for facts the client has not provided.
+- **Status:** DRAFT v0.2 (2026-12-30; see 13_change_log.md). Contains bracketed placeholders for facts the client has not provided.
 - **Owner:** FDE team. Client approver: UNKNOWN.
-- **Evidence references:** E-01..E-05; G-01..G-04; H-01..H-05; supersedes the informal problem in M1 canvas (M1 remains approved).
+- **Evidence references:** E-01..E-05; G-01..G-04; H-01..H-05; refines the problem frame in the Module 1 canvas; the approved Module 1 artifacts are unchanged.
 
 ## Statement (with placeholders)
 > **[SITE/LINES — UNKNOWN, G-03]** is missing **[TARGET — UNKNOWN, G-01]** (PROVIDED-FACT that targets are missed, E-01). Some production runs complete as planned while others suffer delays and unexpected interruptions (PROVIDED-FACT, E-03). **[MAGNITUDE AND PERIOD — UNKNOWN, G-01, G-05]**.
 >
-> Leaders **[SPONSOR — UNKNOWN, G-02]** cannot see clearly which factors drive output and reliability (PROVIDED-FACT, E-04). Downtime reason codes are used inconsistently across shifts (PROVIDED-FACT, E-05; extent UNKNOWN, G-07), which may limit how reliably stoppages can be attributed (HYPOTHESIS H-03).
+> Leaders **[SPONSOR — UNKNOWN, G-02]** want a clearer view of the factors affecting output and reliability (PROVIDED-FACT, E-04); how clear or unclear the current view is remains UNKNOWN (G-09). Downtime reason codes are used inconsistently across shifts (PROVIDED-FACT, E-05; extent UNKNOWN, G-07), which may limit how reliably stoppages can be attributed (HYPOTHESIS H-03).
 >
 > The problem to solve is to **establish, with trusted definitions and evidence, why runs miss plan and how much of the loss each factor explains**, so that **[DECISION — UNKNOWN, G-02]** can be taken with confidence.
 
@@ -25,7 +25,7 @@
 
 ## Scope and exclusions
 - In scope (RC): run-level delivery, stoppages, maintenance response, downtime recording, the information leaders use.
-- Out of scope for now (RC): supply and demand effects, capital decisions, individual or shift performance ranking.
+- Out of scope for now (RC): supply and demand as a workstream, capital decisions, individual or shift performance ranking. Material availability is examined only as a possible cause of late starts (PC-06, DP-01), not as a separate investigation.
 
 ## Testable problem questions
 | # | Question | Hypothesis | Evidence needed | Module |
