@@ -2,7 +2,7 @@
 
 - **Purpose:** Check the six approved modules as one body of work: traceability, orphans, contradictions, unsupported values, missing owners and blockers. Prompt: `prompts/review_all_modules.md`.
 - **Audience:** FDE team, instructor, sponsor (readout in `02_`).
-- **Status:** DRAFT v0.1 (2026-12-30). Nothing in Modules 1 to 6 was changed by this review ("do not silently repair"). Fixes await team decision.
+- **Status:** DRAFT v0.2 (2026-12-30; fixes from `05_validation_review.md`, see `06_change_log.md`). Nothing in Modules 1 to 6 was changed by this review ("do not silently repair"). Fixes await team decision.
 - **Owner:** FDE team (review by Claude Code). Client owners: UNKNOWN.
 - **Evidence:** DERIVED from the committed artifacts at tag `m6-v0.2-approved`. No client data exists.
 - **Assumptions:** The module reviews (Modules 1 to 6) were accurate for their own scope.
@@ -28,18 +28,23 @@
 
 | Check | Result |
 |---|---|
-| Every decision reaches at least one contract | Yes, DEC-01 to DEC-07. DEC-08 reaches offline private inputs only (by design). |
-| Every decision reaches a component | Yes, except DEC-08 (offline). |
+| Every decision reaches at least one contract | Yes. DEC-01 to DEC-07 through DC-01..DC-08. DEC-08 reaches DC-01 through MET-20 and MET-21, and offline private inputs (SRC-08 to SRC-10) through MET-17 to MET-19. |
+| Every decision reaches a component | Yes, including the pipeline components LC-07, LC-08, LC-11, LC-12, LC-13 (added to the matrix in v0.2). DEC-08 reaches LC-01 and LC-02 through DC-01; its offline inputs have no component. |
 | Every decision reaches an analytical task | DEC-01 to DEC-07 reach AT-01. DEC-08 has none (it is an investment decision fed by the ROI model). |
 | Every metric reaches a contract | MET-01 to MET-15, MET-20, MET-21 yes. **MET-16 to MET-19 do not** (offline; MET-16 undefined). |
 | Every contract reaches a source owner | **No.** All source owners are UNKNOWN. |
 | Every contract has a readiness rating | Yes (UNKNOWN or NOT READY). |
 | Chain breaks at | Baseline (UNKNOWN everywhere), owner (UNKNOWN everywhere), approval (instructor sign-off UNKNOWN). |
 
+## Severity terms (used in this pack)
+- **Gate blocker:** stops a module or capstone gate. None exists; every module review said "No BLOCKER".
+- **Decision blocker:** stops a client decision (build, model, invest) until evidence exists. X-B1 is one.
+- **HIGH, MEDIUM, LOW:** as in the module reviews.
+
 ## 3. Findings
 | ID | Severity | Finding | Where | Recommended action |
 |---|---|---|---|---|
-| X-B1 | **BLOCKER** (for any build, model or investment decision; not for the practice gates) | **The evidence base is five client facts and one paragraph.** No target, baseline, volume, cost, owner, system or sample exists. The value case (DEC-08) cannot be computed, no source can be rated, and no model can be tested. Each module passed its gate on "explicit and traceable", not on "validated". | All modules | Do not present anything as a finding. Obtain the Tier 1 client answers in `03_client_asks.md` before any decision beyond discovery. |
+| X-B1 | **DECISION BLOCKER** (stops any client build, model or investment decision; not a gate blocker) | **The evidence base is five client facts and one paragraph.** No target, baseline, volume, cost, owner, system or sample exists. The value case (DEC-08) cannot be computed, no source can be rated, and no model can be tested. Each module passed its gate on "explicit and traceable", not on "validated". | All modules | Do not present anything as a finding. Obtain the Tier 1 client answers in `03_client_asks.md` before any decision beyond discovery. |
 | X-H1 | HIGH | **Nobody is accountable for closing anything.** 62 of the 141 open items have owner UNKNOWN, and the remainder show "FDE team". No sponsor, data owner, definition approver, privacy owner, security owner or model owner is named. | Registers; H-R1 | Name the sponsor and role owners first (Ask Q1, Q4, Q5). |
 | X-H2 | HIGH | **One dependency gates five modules: agreed definitions and consistent coding.** Module 3 metrics (all PROPOSED), Module 5 readiness (DC-02, DC-05 NOT READY; CB-3, CB-4), and Module 6 labels (EC-1, EC-2) all wait on it. Module 1 already says process first (mini-redesign; ADR-001 O2). | M3, M5, M6 | Treat definitions and the coding-consistency sample as the first workstream (Phase 1). |
 | X-H3 | HIGH | **One approval gates three modules and is unowned.** The sampling pilot (M2, M4 O2), masked extracts (M5) and any shift or role feature (M6) all need purpose, consent and approval (G-10, G-47, G-51). The first workstream therefore depends on an approval nobody owns. | M2, M4, M5, M6 | Identify privacy, labour and legal approvers (Ask Q5) at the same time as the sponsor. |
@@ -59,7 +64,7 @@
 | Item | Why it is not linked downstream | Verdict |
 |---|---|---|
 | MET-16 to MET-19 | Offline or undefined | Intentional; see X-M6 |
-| DEC-08 | Investment decision; fed by ROI model, no analytical task | Intentional |
+| DEC-08 | Investment decision; fed by ROI model and DC-01 (MET-20, MET-21); no analytical task | Intentional |
 | AT-05, AT-06 | Not justified / not considered | Intentional terminal items |
 | FH-10, FH-11 | Features blocked by missing contract fields or sources | Intentional; recorded as blocked |
 | SRC-08 to SRC-10 | Outside the data architecture (offline, private) | Intentional |
@@ -72,19 +77,24 @@ No factual contradiction between approved artifacts was found by these checks. S
 None. No artifact contains a figure with a unit or currency, a performance result or a vendor name (scripted scans passed in every module review). All counts quoted here are counts of rows or IDs.
 
 ## 7. Accepted-gap ledger (carried through the gates)
-| ID | Gap | Accepted at | Cleared by |
-|---|---|---|---|
-| H-R1 | Sponsor, target, scope, owner unknown | M1 gate | Ask Q1, Q2 |
-| H-R2 | Evidence base is one paragraph | M1 gate | Tier 1 and 2 asks |
-| H-R3 | No workflow evidence | M2 gate | Interviews (Module 2 plan) |
-| H-R4 | Baselines will be missing | M2 gate | DR-1, DR-3, DR-4 |
-| H-R5 | Confidential ROI inputs could be committed | Closed in M3 v0.2 (private inputs, git-ignore) | n/a |
-| H-R6 | No credible baselines; value untestable | M3 gate | Phase 1 measurement |
-| H-R7 | Architecture feasibility unproven | M4 gate | Source walkthrough (Q4) |
-| H-R8 | Contracts and ratings unvalidated | M5 gate | Masked samples and re-rating |
-| H-R9 | No analytical claim testable | M6 gate | EC-1..EC-10 |
-| L-04 / X-M5 | Mermaid unrendered | M1 to M6 | Viewer preview |
-| L-06 / X-M2 | Duplicate registers | M4, M5 | This capstone |
+Review-local "L-" numbers restart in every module review (for example L-03 is "Mermaid not rendered" in Modules 1, 2 and 6 but "one material flow" in Module 5), so the pack uses stable IDs AG-01..AG-14. The same ledger is in `accepted_gaps_ledger.csv`.
+
+| AG | Gap | Source reviews | Accepted at | Status | Cleared by |
+|---|---|---|---|---|---|
+| AG-01 | Sponsor, target, scope, owner unknown (H-R1) | M1 | M1 gate | Open | Q1, Q2, Q20 |
+| AG-02 | Evidence base is one paragraph (H-R2) | M1 | M1 gate | Open | Tier 1 and 2 asks |
+| AG-03 | No workflow evidence (H-R3) | M2 | M2 gate | Open | Interviews (Module 2 plan) |
+| AG-04 | Baselines will be missing (H-R4) | M2 | M2 gate | Open | DR-1, DR-3, DR-4 |
+| AG-05 | Confidential ROI inputs could be committed (H-R5) | M3 | not accepted; fixed | **Closed** in Module 3 v0.2 (private inputs, git-ignore, D-M3-07) | n/a |
+| AG-06 | No credible baselines; value untestable (H-R6) | M3 | M3 gate | Open | Phase 1 measurement |
+| AG-07 | Architecture feasibility unproven (H-R7) | M4 | M4 gate | Open | Source walkthrough (Q4) |
+| AG-08 | Contracts and ratings unvalidated (H-R8) | M5 | M5 gate | Open | Masked samples and re-rating |
+| AG-09 | No analytical claim testable (H-R9) | M6 | M6 gate | Open | EC-1..EC-10 |
+| AG-10 | Mermaid diagrams not rendered (M1 L-03, M2 L-03, M3 L-04, M4 L-04, M5 L-04, M6 L-03) | M1 to M6 | each gate | Open | Viewer preview |
+| AG-11 | Duplicate register copies (M2 L-04, M4 L-06, M5 L-06, M6 L-04) | M2, M4 to M6 | M4 to M6 gates | **Addressed** by the consolidated registers; module copies remain as snapshots | This capstone |
+| AG-12 | No data-classification scheme (M4 L-05) | M4 | M4 gate | **Closed on the team side** by Module 5 v0.2 (proposed C1 to C3); client scheme still UNKNOWN | Q11, G-34, G-35 |
+| AG-13 | Only one material flow registered (M5 L-03) | M5 | M5 gate | Open | Add FL-15a and FL-15b if wanted |
+| AG-14 | ADR-001 still Proposed (D-M4-03) | M4 | M4 gate | Open | Q25 |
 
 ## 8. Critical path (RECOMMENDATION)
 Sponsor and owners (Q1, Q4, Q5) → approvals and access (Q5, Q6) → definitions and coding list (Q3) → masked sample (DR-1, DR-3, DR-4) → baselines and data quality results → re-rate readiness → decide on measurement layer → only then consider analytics. See `04_phased_recommendation.md`.

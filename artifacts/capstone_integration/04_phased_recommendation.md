@@ -3,10 +3,10 @@
 - **Purpose:** Turn the module outputs into a staged, reversible plan with explicit entry gates, exit evidence and stop rules.
 - **Audience:** Client sponsor, FDE team, instructor.
 - **Decision supported:** What to do first, what to defer, and what evidence unlocks each next phase.
-- **Status:** DRAFT v0.1 (2026-12-30). All content is RECOMMENDATION. Durations, costs and staffing are UNKNOWN and set by the sponsor.
+- **Status:** DRAFT v0.2 (2026-12-30; fixes from `05_validation_review.md`, see `06_change_log.md`). All content is RECOMMENDATION. Durations, costs and staffing are UNKNOWN and set by the sponsor.
 - **Owner:** FDE team. Phase owners: UNKNOWN.
 - **Evidence:** Module 1 to 6 artifacts (ADR-001 staged path, entry criteria EC-1..EC-10, readiness CB-1..CB-8). No client data.
-- **Assumptions:** Sponsor and owners can be named in Phase 0 (A-01..A-04 family; G-01, G-02).
+- **Assumptions:** Sponsor and owners can be named in Phase 0. This is not yet evidenced: G-01, G-02 and G-38 are open.
 - **Unknowns:** Effort, time, cost, hosting, owners.
 - **Next action:** Sponsor reviews phases; Phase 0 starts once owners are named.
 
@@ -24,7 +24,8 @@
 | Real-time streaming now | No decision latency evidence (G-36); batch is the default (AR-09) |
 | Replacing production, planning or maintenance systems | No evidence they are the problem (ADR-001 O6) |
 | Predicting the cause of stops | Labels are inconsistent (E-05, C-22) |
-| Comparing operators or shifts | Definitions and consistency not met (K-02); privacy (ADR-002) |
+| Comparing shifts (for now) | Allowed only after definitions are agreed and coding consistency is shown (K-02), and then only for an approved purpose and above the minimum group size (G-51) |
+| Comparing individual operators | Not proposed; operator identity is excluded by design (ADR-002) |
 | Quoting benefit, cost or ROI | Inputs blank and private (X-M7) |
 | Model before definitions | Labels would not mean anything (C-23) |
 
