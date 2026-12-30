@@ -1,0 +1,24 @@
+@"
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Claude Code local machine settings (keep .claude/skills tracked!)
+.claude/settings.local.json
+.claude/*.local.*
+
+# Environment secrets
+.env
+.env.*
+"@ | Out-File -Encoding utf8 .gitignore
