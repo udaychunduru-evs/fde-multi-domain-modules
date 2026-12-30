@@ -1,0 +1,22 @@
+contract_name: TBD
+status: DRAFT
+producer: UNKNOWN
+consumer: UNKNOWN
+owner: UNKNOWN
+purpose: TBD
+schema:
+  - field: example_field
+    type: string
+    required: false
+    definition: TBD
+grain: UNKNOWN
+primary_key: UNKNOWN
+freshness_sla: UNKNOWN
+quality_rules: []
+access_and_permissions: UNKNOWN
+sensitivity_and_pii: UNKNOWN
+residency_and_retention: UNKNOWN
+versioning_policy: TBD
+failure_handling: TBD
+observability: TBD
+evidence_references: []

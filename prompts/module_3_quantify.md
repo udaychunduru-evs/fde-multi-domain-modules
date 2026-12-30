@@ -1,0 +1,2 @@
+# Module 3 — Quantify
+Create Decision Architecture Map, KPI Tree, Metric Dictionary, Baseline Register, Value Hypothesis Register, Unit Economics, transparent ROI with sensitivity analysis, Benefits Tracker and Executive Readout. Define formulas, grain, filters, owner, source and cadence. Label values observed/derived/assumption/synthetic/unknown. Separate recurring P&L benefit from working-capital release and one-time effects. Never fabricate financial values.

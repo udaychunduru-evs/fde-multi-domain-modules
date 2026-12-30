@@ -1,0 +1,2 @@
+# Cross-module quality review
+Build traceability from outcome → user → workflow → decision → KPI → evidence/baseline → data element → source/owner → contract/readiness → component → analytical task → metric → control → risk → approval. Identify orphan artifacts, contradictions, unsupported values, missing owners and blockers. Classify BLOCKER/HIGH/MEDIUM/LOW. Do not silently repair conflicts. Produce prioritized client questions.
