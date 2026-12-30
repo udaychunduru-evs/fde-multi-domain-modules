@@ -1,4 +1,3 @@
-@"
 # Python
 __pycache__/
 *.py[cod]
@@ -21,4 +20,3 @@ desktop.ini
 # Environment secrets
 .env
 .env.*
-"@ | Out-File -Encoding utf8 .gitignore
