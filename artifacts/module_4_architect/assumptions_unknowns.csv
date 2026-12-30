@@ -1,0 +1,21 @@
+id,item,type,why_it_matters,validation_question,owner,status
+G-31,Which systems and records exist for runs stops maintenance quality and planning and which is system of record for each,UNKNOWN,Replaces placeholders with confirmed components,Which systems exist and who owns the authoritative record per data object?,UNKNOWN,Open
+G-32,Existing reporting and analysis tools and their users (extends G-09),UNKNOWN,Reuse vs new,What do people use today to view output and downtime?,UNKNOWN,Open
+G-33,Network security and integration constraints between operations and business environments including read-only extraction rules,UNKNOWN,Decides how data can leave the operations zone,What extraction methods and windows are permitted?,UNKNOWN,Open
+G-34,Identity access and audit standards,UNKNOWN,Access design,What single sign-on role and logging standards apply?,UNKNOWN,Open
+G-35,Hosting residency and approved technology standards,UNKNOWN,Technology-neutral design must fit these,Where may data be stored and what standards apply?,UNKNOWN,Open
+G-36,Decision latency per decision (extends G-19),UNKNOWN,Batch vs higher frequency,How fresh must information be for each decision and what is the cost of delay?,UNKNOWN,Open
+G-37,Availability and support expectations for the measurement layer,UNKNOWN,Resilience design,What downtime of reporting is tolerable?,UNKNOWN,Open
+G-38,Operating model: who runs supports and owns solution and definitions,UNKNOWN,Ownership of components and interfaces,Who owns each component interface and definition?,UNKNOWN,Open
+G-39,Build buy or reuse policy and procurement constraints,UNKNOWN,Option feasibility and cost,What policies constrain options?,UNKNOWN,Open
+G-40,Volumes and event rates for runs stops and work orders,UNKNOWN,Sizing and batch window,How many records per period per source?,UNKNOWN,Open
+C-13,Architecture requested while workflow and needs are unvalidated,UNKNOWN,Risk of premature design,Keep ADRs proposed with reversal triggers,FDE team,Open
+C-14,Named leads (MES SCADA ERP CMMS) may suggest specific products,UNKNOWN,Avoid inventing vendors,Use kinds of record only,FDE team,Open
+C-15,Streaming or live dashboards tempting without latency evidence,UNKNOWN,Cost and complexity,Obtain G-36 before considering streaming,FDE team,Open
+C-16,M1 mini-redesign is a process step that architecture could pre-empt,UNKNOWN,Sequencing,ADR-001 does process first (O2),FDE team,Open
+A-08,Existing records can be extracted read-only in batch without new instrumentation,ASSUMPTION,Feasibility of O3,Confirm with source owners (G-31 G-33),FDE team,Open
+A-09,Architecture can remain technology-neutral until sources and constraints are known (Module 5),ASSUMPTION,Avoid premature product choice,Review after G-31 and G-35,FDE team,Open
+A-10,Operator identity is not needed for any decision in the register,ASSUMPTION,Basis of ADR-002,Confirm with sponsor and privacy owners (G-10),FDE team,Open
+AH-01,Existing records suffice for a batch measurement layer without new instrumentation,HYPOTHESIS,Determines scope of O3,Masked sample shows usable run stop and maintenance records with timestamps,FDE team,Open
+AH-02,Process-first work (definitions and sampled consistency checks) improves coding consistency before any new data layer,HYPOTHESIS,Justifies ADR-001 O2,MET-12 improves after definitions and guidance,FDE team,Open
+AH-03,Batch refresh meets the latency needs of all eight decisions,HYPOTHESIS,Supports batch default,Decision latency evidence (G-36) shows no decision needs fresher data,FDE team,Open
