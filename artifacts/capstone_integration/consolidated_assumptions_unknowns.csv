@@ -1,0 +1,142 @@
+id,module,item,type,why_it_matters,validation_question,owner,status
+A-01,module1,Output is the primary outcome and reliability is a driver,ASSUMPTION,Sets the outcome metric in Module 3,Do leaders see output or reliability as the goal?,FDE team,Open
+A-02,module1,A production run is the natural unit of analysis,ASSUMPTION,Defines grain for delay and completion,How are runs defined and scheduled?,FDE team,Open
+A-03,module1,Code inconsistency affects attribution not recording,ASSUMPTION,Determines whether data is missing or mislabelled,Are stops recorded but mislabelled or sometimes unrecorded?,FDE team,Open
+A-04,module1,One organizational unit is in scope for the first pass,ASSUMPTION,Bounds discovery effort,Which sites and lines are in scope?,FDE team,Open
+A-05,module3,Run is the grain for MET-01 MET-02 MET-03 MET-09 MET-10 MET-11 (extends A-02),ASSUMPTION,Metric grain,Confirm run definition (G-12),FDE team,Open
+A-06,module3,Plan attainment is the primary outcome metric (extends A-01),ASSUMPTION,KPI tree root,Confirm with sponsor (G-01 G-02),FDE team,Open
+A-07,module3,A limiting resource exists and is identifiable (extends PC-01),ASSUMPTION,Value logic for VH-01,Measure loss by resource,FDE team,Open
+A-08,module4,Existing records can be extracted read-only in batch without new instrumentation,ASSUMPTION,Feasibility of O3,Confirm with source owners (G-31 G-33),FDE team,Open
+A-09,module4,Architecture can remain technology-neutral until sources and constraints are known (Module 5),ASSUMPTION,Avoid premature product choice,Review after G-31 and G-35,FDE team,Open
+A-10,module4,Operator identity is not needed for any decision in the register,ASSUMPTION,Basis of ADR-002,Confirm with sponsor and privacy owners (G-10),FDE team,Open
+A-11,module4,Quality and rework records exist and can be linked to runs,ASSUMPTION,Basis of LC-04 and MET-10 guardrail; not stated in the brief,Confirm with source owners (G-31),FDE team,Open
+A-12,module4,Reports exist today that show output or downtime and can be compared with computed metrics,ASSUMPTION,Basis of LC-05 and MET-14; not stated in the brief (E-04 only says leaders want a clearer view),Confirm which reports exist (G-09 G-32),FDE team,Open
+A-13,module5,Run stop maintenance and quality records can be linked by stable identifiers,ASSUMPTION,Joins for MET-06 MET-07 MET-10,Masked sample (DR-1 DR-3 DR-4; G-45),FDE team,Open
+A-14,module5,Extracts can omit operator identity at source or at load,ASSUMPTION,Basis of ADR-002 in contracts,Source owner and privacy review (G-47),FDE team,Open
+A-15,module5,History long enough for a baseline exists,ASSUMPTION,Baselines (Module 3),Confirm history depth (G-50),FDE team,Open
+A-16,module6,A usable action exists between a warning and the event,ASSUMPTION,Value of any prediction,Interviews with supervisors and maintenance planners (G-52),FDE team,Open
+A-17,module6,History long enough for temporal validation exists (extends A-15),ASSUMPTION,Validation design,Confirm history depth and event counts (G-50 G-56),FDE team,Open
+AH-01,module4,Existing records suffice for a batch measurement layer without new instrumentation,HYPOTHESIS,Determines scope of O3,Masked sample shows usable run stop and maintenance records with timestamps,FDE team,Open
+AH-02,module4,Process-first work (definitions and sampled consistency checks) improves coding consistency before any new data layer,HYPOTHESIS,Justifies ADR-001 O2,MET-12 improves after definitions and guidance,FDE team,Open
+AH-03,module4,Batch refresh meets the latency needs of all eight decisions,HYPOTHESIS,Supports batch default,Decision latency evidence (G-36) shows no decision needs fresher data,FDE team,Open
+AH-04,module5,Stop timestamps are reliable enough for duration metrics,HYPOTHESIS,Validity of MET-04 to MET-07,Compare sample with an independent record,FDE team,Open
+AH-05,module5,Code inconsistency can be measured by independent re-coding of a masked sample,HYPOTHESIS,Feasibility of MET-12,Pilot round (DR-2 DR-3),FDE team,Open
+AH-06,module6,Unplanned stops at a resource are partly predictable from recent stop history maintenance state and schedule load,HYPOTHESIS,Basis for AT-04,Offline test against baselines once entry criteria are met,FDE team,Open
+AH-07,module6,A pre-run or daily risk list is actionable even if in-run prediction is not,HYPOTHESIS,Fits the batch default,Review with supervisors (G-52 G-58),FDE team,Open
+AH-08,module6,Simple rules from agreed definitions capture most usable signal,HYPOTHESIS,Decides whether ML adds value,Compare BL-2 and BL-3 with any later model,FDE team,Open
+C-06,module2,Established processes vs actual practice may differ,UNKNOWN,Documented vs real process,Compare documents with observation,FDE team,Open
+C-07,module2,Shift differences in coding may be confounded by line product or staffing,UNKNOWN,Avoid false attribution to shifts,Check confounders before comparing shifts,FDE team,Open
+C-08,module2,Run as unit of analysis is unverified (A-02),ASSUMPTION,Grain,Test in G-12,FDE team,Open
+C-09,module3,Output vs reliability as primary outcome (carried from C-02),UNKNOWN,Chooses primary metric,Confirm with sponsor (G-01 G-02),FDE team,Open
+C-10,module3,Downtime reduction creates value only if the stopped resource limits output and demand exists,UNKNOWN,Value realisation,Test PC-01 and G-22,FDE team,Open
+C-11,module3,Coding consistency is an enabler with indirect value,UNKNOWN,Avoid overclaiming benefit (VH-03),Evidence a mechanism to cash before claiming value,FDE team,Open
+C-12,module3,Duration metrics rely on timestamps that may be manually recorded,UNKNOWN,Reliability of MET-04 MET-06 MET-07,Check timestamp capture (G-13) and test against independent record,FDE team,Open
+C-13,module4,Architecture requested while workflow and needs are unvalidated,UNKNOWN,Risk of premature design,Keep ADRs proposed with reversal triggers,FDE team,Open
+C-14,module4,Named leads (MES SCADA ERP CMMS) may suggest specific products,UNKNOWN,Avoid inventing vendors,Use kinds of record only,FDE team,Open
+C-15,module4,Streaming or live dashboards tempting without latency evidence,UNKNOWN,Cost and complexity,Obtain G-36 before considering streaming,FDE team,Open
+C-16,module4,M1 mini-redesign is a process step that architecture could pre-empt,UNKNOWN,Sequencing,ADR-001 does process first (O2),FDE team,Open
+C-17,module5,Contracts requested before any source is seen,UNKNOWN,Risk of treating logical fields as client fields,Label as drafts of logical needs,FDE team,Open
+C-18,module5,Readiness rating requested with no evidence,UNKNOWN,Risk of false READY,Default UNKNOWN; NOT READY only on evidence,FDE team,Open
+C-19,module5,Synthetic CSVs in data/synthetic could tempt a readiness test,UNKNOWN,Synthetic data is not client evidence,Not used,FDE team,Open
+C-20,module6,DEC-05 implies in-run signals but batch is the default,UNKNOWN,Prediction timing,Prefer batch-supported prediction times; defer in-run,FDE team,Open
+C-21,module6,Facilitator suggests prediction but the brief says not prescribed,UNKNOWN,Risk of solutioneering,Frame prediction as one candidate among rules and no-ML options,FDE team,Open
+C-22,module6,Cause-of-stop labels rest on inconsistent codes (E-05),UNKNOWN,A model would learn the inconsistency,Do not predict cause; fix definitions first,FDE team,Open
+C-23,module6,A model could be proposed to fix coding inconsistency which is a process problem,UNKNOWN,Wrong tool for the problem,Process first (ADR-001 O2),FDE team,Open
+G-01,module1,Which production target is missed and by how much,UNKNOWN,Core symptom undefined,Which target at what grain and period and actual vs target?,UNKNOWN,Open
+G-02,module1,Who the leaders are and what decision they need to make,UNKNOWN,Defines primary user and decision,Who asked and what would change?,UNKNOWN,Open
+G-03,module1,Scope: plants lines products,UNKNOWN,System boundary,One site or several and which lines?,UNKNOWN,Open
+G-04,module1,Process owner(s) for production maintenance and planning,UNKNOWN,Accountability for change,Who owns output and reliability end to end?,UNKNOWN,Open
+G-05,module1,Time period and trend of the miss,UNKNOWN,Chronic vs emerging,Since when and how has it moved?,UNKNOWN,Open
+G-06,module1,Operational meaning of delay and unexpected interruption,UNKNOWN,Brief may conflate mechanisms,What event ends a run late and what is unexpected?,UNKNOWN,Open
+G-07,module1,Extent and nature of reason-code inconsistency,UNKNOWN,Stated but unscoped,Is there a code list definitions training or audit?,UNKNOWN,Open
+G-08,module1,Regulatory labour safety budget and timeline constraints,UNKNOWN,Bounds feasible interventions,What cannot change?,UNKNOWN,Open
+G-09,module1,Reports and KPIs leadership uses today,UNKNOWN,Avoid duplicating or contradicting existing views,What do leaders look at now?,UNKNOWN,Open
+G-10,module1,Privacy and access rules for operator- and shift-level data,UNKNOWN,Operator data may be personal data,Who may see it and for what purpose?,UNKNOWN,Open
+G-11,module2,Shift pattern handover practice and supervisors,UNKNOWN,E-05 is across shifts,How many shifts and how is handover done?,UNKNOWN,Open
+G-12,module2,Definition and cadence of a production run and how it is scheduled,UNKNOWN,Grain for all metrics,What is a run and when is it late or complete?,UNKNOWN,Open
+G-13,module2,How downtime is captured (manual automatic or both) and by whom,UNKNOWN,Mechanism behind E-05,Who enters what when and from which pick-list?,UNKNOWN,Open
+G-14,module2,Maintenance practice: request dispatch work order preventive vs reactive,UNKNOWN,Tests loop R1,How are stops requested prioritised and recorded?,UNKNOWN,Open
+G-15,module2,Changeover and start-up practice,UNKNOWN,Tests delay hypothesis H-02,How are changeovers planned and recorded?,UNKNOWN,Open
+G-16,module2,Work done outside formal systems,UNKNOWN,Hidden data and rework,What is kept on paper spreadsheets or messaging?,UNKNOWN,Open
+G-17,module2,Existing improvement initiatives audits or training on coding,UNKNOWN,Avoid duplicating work,What has been tried?,UNKNOWN,Open
+G-18,module2,Who may be interviewed or observed and under what terms,UNKNOWN,Gate for primary evidence,Who authorises and under what labour safety and privacy terms?,UNKNOWN,Open
+G-19,module2,Escalation and decision routes when a run is at risk,UNKNOWN,Decision architecture in Module 3,Who decides what and when?,UNKNOWN,Open
+G-20,module2,Quality and rework recording and link to runs,UNKNOWN,Edge item from boundary,How are rejects and rework attributed to runs?,UNKNOWN,Open
+G-21,module3,Value of one unit of good output (contribution margin) and whether lost output is recoverable,UNKNOWN,Converts recovered time to money (VH-01),What is margin per unit and can lost output be recovered or only lost?,UNKNOWN,Open
+G-22,module3,Whether demand or capacity limits sales,UNKNOWN,Recovered capacity has value only if sellable,Is the plant sold out or demand-limited on the relevant products?,UNKNOWN,Open
+G-23,module3,Avoidable cost per unplanned stop and how it is estimated today,UNKNOWN,Cost-avoidance benefit (VH-08),Which stop costs are avoidable and how are they measured?,UNKNOWN,Open
+G-24,module3,Loaded labour cost and redeployment practice for reporting and reconciliation roles,UNKNOWN,Capacity-release benefit (VH-04),What rate applies and is released time redeployed or removed?,UNKNOWN,Open
+G-25,module3,Intervention cost (one-time and recurring) and budget limits,UNKNOWN,Cost side of ROI,What budget and cost categories apply?,UNKNOWN,Open
+G-26,module3,Finance owner discount or hurdle rate evaluation horizon approval thresholds,UNKNOWN,ROI method,Who owns the case and what rate and horizon apply?,UNKNOWN,Open
+G-27,module3,Available history for runs stops work orders and plans (period and completeness),UNKNOWN,Baseline window,How far back are records complete and usable?,UNKNOWN,Open
+G-28,module3,Owner and approval route for definitions: planned vs unplanned stop; scheduled start/end; run complete; good output,UNKNOWN,Gate for all duration-based metrics (K-02),Who approves definitions and where are they documented?,UNKNOWN,Open
+G-29,module3,Buffer stock or WIP held because of unreliability,UNKNOWN,Working-capital hypothesis (VH-07),Do buffers exist because of disruption and how large are they?,UNKNOWN,Open
+G-30,module3,Guardrails that must not worsen (safety quality compliance) and existing measures,UNKNOWN,Guardrail metric MET-16,Which measures must be protected?,UNKNOWN,Open
+G-31,module4,Which systems and records exist for runs stops maintenance quality and planning and which is system of record for each,UNKNOWN,Replaces placeholders with confirmed components,Which systems exist and who owns the authoritative record per data object?,UNKNOWN,Open
+G-32,module4,Existing reporting and analysis tools and their users (extends G-09),UNKNOWN,Reuse vs new,What do people use today to view output and downtime?,UNKNOWN,Open
+G-33,module4,Network security and integration constraints between operations and business environments including read-only extraction rules,UNKNOWN,Decides how data can leave the operations zone,What extraction methods and windows are permitted?,UNKNOWN,Open
+G-34,module4,Identity access and audit standards,UNKNOWN,Access design,What single sign-on role and logging standards apply?,UNKNOWN,Open
+G-35,module4,Hosting residency and approved technology standards,UNKNOWN,Technology-neutral design must fit these,Where may data be stored and what standards apply?,UNKNOWN,Open
+G-36,module4,Decision latency per decision (extends G-19),UNKNOWN,Batch vs higher frequency,How fresh must information be for each decision and what is the cost of delay?,UNKNOWN,Open
+G-37,module4,Availability and support expectations for the measurement layer,UNKNOWN,Resilience design,What downtime of reporting is tolerable?,UNKNOWN,Open
+G-38,module4,Operating model: who runs supports and owns solution and definitions,UNKNOWN,Ownership of components and interfaces,Who owns each component interface and definition?,UNKNOWN,Open
+G-39,module4,Build buy or reuse policy and procurement constraints,UNKNOWN,Option feasibility and cost,What policies constrain options?,UNKNOWN,Open
+G-40,module4,Volumes and event rates for runs stops and work orders,UNKNOWN,Sizing and batch window,How many records per period per source?,UNKNOWN,Open
+G-41,module5,Field-level schema grain and keys of each candidate source,UNKNOWN,Contracts cannot be field-specific,What identifiers and grain does each source use?,UNKNOWN,Open
+G-42,module5,Timestamp provenance time zone clock agreement and late or back-filled entries (extends G-13),UNKNOWN,Duration metrics depend on it,Are stop times system-captured or entered by hand and how late can they be entered?,UNKNOWN,Open
+G-43,module5,Reason-code list versions edit rights mandatory or free text and change recording (extends DR-2),UNKNOWN,Code semantics are the known quality issue (E-05),Who owns the list and how does it change?,UNKNOWN,Open
+G-44,module5,Who assigns planned or unplanned class when and whether it can change,UNKNOWN,Splits MET-04 and MET-05,What is the rule and who applies it?,UNKNOWN,Open
+G-45,module5,Identifier linkage across run stop work order and quality and storage of stops spanning shifts or midnight,UNKNOWN,Joins and shift attribution,Which keys link the records and are they stable?,UNKNOWN,Open
+G-46,module5,Baseline data quality completeness duplicates missing end times outliers,UNKNOWN,No quality result exists,What do the quality rules in 03_ show on a masked sample?,UNKNOWN,Open
+G-47,module5,Approval route purpose and consent for extracts containing shift or role information (extends G-10 G-18),UNKNOWN,Privacy gate before any extract,Who approves and on what purpose?,UNKNOWN,Open
+G-48,module5,Retention deletion legal-hold and residency rules per source and for the measurement store (extends G-35),UNKNOWN,Contract retention fields,What must be kept or deleted and where may it sit?,UNKNOWN,Open
+G-49,module5,Change control for source schemas and code lists,UNKNOWN,Contract versioning,How are consumers told of changes?,UNKNOWN,Open
+G-50,module5,History depth available per source,UNKNOWN,Baseline window,How many months or years can be extracted?,UNKNOWN,Open
+G-51,module5,Minimum group size before any result grouped by shift or role is shown,UNKNOWN,Shift plus resource plus time can single out a person,What size does the privacy owner require?,UNKNOWN,Open
+G-52,module6,Intervention window: what action is possible after a warning by whom and how long it takes (extends DEC-05),UNKNOWN,A prediction without a usable action has no value,What can supervisors or maintenance do and how early must they know?,UNKNOWN,Open
+G-53,module6,Cost of a false alarm and of a missed event in client terms (extends G-23 G-25),UNKNOWN,Threshold choice and business-linked metrics,What does an unnecessary inspection cost and what does a missed stop cost?,UNKNOWN,Open
+G-54,module6,What counts as an event worth predicting: minimum duration resource planned or unplanned cause,UNKNOWN,Target definition,Which stops matter for decisions?,UNKNOWN,Open
+G-55,module6,Prediction horizon each decision needs,UNKNOWN,Horizon and prediction time,How far ahead must a warning come?,UNKNOWN,Open
+G-56,module6,Event base rate and number of labelled examples,UNKNOWN,Feasibility of any model,How many qualifying events occur per period per resource?,UNKNOWN,Open
+G-57,module6,Label reliability for stop times (G-42) and cause codes (E-05),UNKNOWN,Noisy labels limit learning,How much do recorded stops differ from an independent record?,UNKNOWN,Open
+G-58,module6,Who acts on alerts with what capacity and tolerance for false alarms,UNKNOWN,Alert fatigue and acceptance,How many alerts can a role handle per period?,UNKNOWN,Open
+G-59,module6,Model governance: approver owner retraining owner safety and regulatory constraints,UNKNOWN,Operational acceptance,Who approves and owns a model and its changes?,UNKNOWN,Open
+G-60,module6,Whether process or condition signals exist and may be used (SCADA is a lead only),UNKNOWN,Feature availability,What signals exist and at what latency?,UNKNOWN,Open
+G-61,module6,Regime changes in history: product mix maintenance policy equipment changes,UNKNOWN,Validation split design,What changed and when?,UNKNOWN,Open
+G-62,module6,Entry time of each record and time the planned or unplanned class was set or changed (when recorded not only when the event happened),UNKNOWN,Needed to rebuild what was known at prediction time; absent from Module 5 contracts DC-01 to DC-03,Do sources store entry time and edit history?,UNKNOWN,Open
+H-01,module1,Unplanned stops account for a material share of missed output,HYPOTHESIS,Primary candidate driver,Do missed runs show more unplanned stop time?,FDE team,Open
+H-02,module1,Delays and interruptions have different mechanisms,HYPOTHESIS,Changes intervention choice,Can start lag be separated from in-run stops?,FDE team,Open
+H-03,module1,Inconsistent codes hide the true planned/unplanned and cause split,HYPOTHESIS,Limits any downtime analysis,Does re-coding disagree with original coding?,FDE team,Open
+H-04,module1,Variation differs by line shift product or time,HYPOTHESIS,Guides where to focus,Do segments differ after code validation?,FDE team,Open
+H-05,module1,Leaders lack one trusted view because definitions and records differ,HYPOTHESIS,Core of the stated request,Do existing reports disagree for the same period?,FDE team,Open
+PC-01,module2,A limiting machine or line constrains output,HYPOTHESIS,Where to focus,Is loss concentrated at one resource?,FDE team,Open
+PC-02,module2,Maintenance response capacity constrains recovery,HYPOTHESIS,Tests loop R1,Do stops wait for repair?,FDE team,Open
+PC-03,module2,Schedule rigidity or re-planning constrains stability,HYPOTHESIS,Tests loop R2,Do re-plans precede loss?,FDE team,Open
+PC-04,module2,Ambiguous definitions and code list constrain attribution,HYPOTHESIS,Links to E-05,Do re-coding results disagree?,FDE team,Open
+PC-05,module2,Reporting latency or reconciliation constrains leaders' view,HYPOTHESIS,Links to H-05,Are reports late or in conflict?,FDE team,Open
+PC-06,module2,Material availability constrains starts,HYPOTHESIS,Boundary question,Do starts wait for material?,FDE team,Open
+PC-07,module2,Shift handover practice constrains consistency,HYPOTHESIS,Links to PH-05,Do differences concentrate at handover?,FDE team,Open
+PH-01,module2,Runs follow the S-01..S-09 sequence with loop-backs via re-plan,HYPOTHESIS,Basis of journey and value stream,Does a process trace of sample runs match?,FDE team,Open
+PH-02,module2,Delay and interruption originate at different steps,HYPOTHESIS,Changes intervention choice (H-02),Do run timelines separate late start from in-run stops?,FDE team,Open
+PH-03,module2,Code inconsistency arises at S-06 from definition tool or time pressure,HYPOTHESIS,Targets the fix (H-03),Is coding consistent at entry or does it diverge later?,FDE team,Open
+PH-04,module2,Stop information reaches decisions only via the coded downtime record,HYPOTHESIS,Single point of information failure,Are there other routes (verbal messaging)?,FDE team,Open
+PH-05,module2,Shift handover affects how stops are recorded,HYPOTHESIS,Explains differences across shifts,Do differences concentrate at handover?,FDE team,Open
+PQ-1,module2,Which runs miss plan and by how much,HYPOTHESIS,Problem question linked to H-01 and H-04,Is run-level plan vs actual available and valid?,FDE team,Open
+PQ-2,module2,Share of lost output by delay interruption slow running or quality loss is estimable,HYPOTHESIS,Problem question linked to H-01 and H-02,Can loss be classified with validated definitions?,FDE team,Open
+PQ-3,module2,Same stops are coded inconsistently,HYPOTHESIS,Problem question linked to H-03,Does a re-coding sample disagree with the original codes?,FDE team,Open
+PQ-4,module2,Leaders' existing reports disagree for the same period,HYPOTHESIS,Problem question linked to H-05,Do reports for one period agree?,FDE team,Open
+PQ-5,module2,Stop information flows into maintenance and back into planning as hypothesised,HYPOTHESIS,Problem question linked to R1 and R2,Does a process trace confirm the flow?,FDE team,Open
+VH-01,module3,Reducing unplanned stop time at the limiting resource raises good output,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-02,module3,Faster stop response shortens stop duration,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-03,module3,Consistent codes improve attribution (non-financial enabler),HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-04,module3,Less reconciliation effort releases staff time,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-05,module3,Fewer re-plans improve run stability,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-06,module3,More preventive and less reactive work reduces stops,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-07,module3,Better reliability allows lower buffers (working capital),HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-08,module3,Fewer stops avoid variable costs,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-09,module3,Measurement frame value exceeds its cost,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VS-1,module2,Waiting for repair is a material source of delay (S-04 to S-05),HYPOTHESIS,Candidate waste location,Do stop-to-response intervals from records show waits?,FDE team,Open
+VS-2,module2,Waiting for schedule or material delays starts (S-02 S-03),HYPOTHESIS,Candidate waste location,Do late-start intervals show waits?,FDE team,Open
+VS-3,module2,Re-coding correcting or reconciling records consumes effort (S-06 S-08),HYPOTHESIS,Candidate waste location,Is correction or reconciliation observed?,FDE team,Open
+VS-4,module2,Reporting latency delays leaders' view (S-06 to S-08),HYPOTHESIS,Candidate waste location,What is the gap between event timestamp and report availability?,FDE team,Open
+VS-5,module2,Rework is not linked to runs (S-07),HYPOTHESIS,Candidate waste location,Are rework records tied to run identifiers?,FDE team,Open
