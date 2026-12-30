@@ -2,7 +2,7 @@
 
 - **Purpose:** List missing inputs, contradictions and unsupported claims before any Module 1 artifact is drafted.
 - **Audience:** FDE team, instructor.
-- **Status:** DRAFT v0.1 (2026-12-30) — awaiting team review.
+- **Status:** DRAFT v0.2 (2026-12-30; see `06_change_log.md`) — awaiting team review.
 - **Owner:** FDE team (drafted by Claude Code). Client process owner: UNKNOWN.
 - **Evidence base:** `inputs/business_problem.md` (only source). `inputs/domain_context.md` is an empty stub, so there is no further client context.
 
@@ -14,8 +14,8 @@
 | E-03 | Some production runs complete as planned; others experience delays and unexpected interruptions. | PROVIDED-FACT | business_problem.md, para 1 |
 | E-04 | Leaders want a clearer view of factors affecting output and reliability. | PROVIDED-FACT | business_problem.md, para 1 |
 | E-05 | Operators use inconsistent downtime reason codes across shifts. | PROVIDED-FACT (facilitator disclosure; scope and impact unvalidated) | business_problem.md, "Facilitator complication" |
-| E-06 | MES/SCADA/ERP/CMMS, machine/shift identifiers, reason codes, planned vs unplanned stops, quality/rework, work orders, timestamps are possible sources/topics. | Discovery leads only — NOT facts | business_problem.md, "Discovery leads" |
-| E-07 | Predicting unplanned downtime or forecasting throughput are possible later directions. | Not prescribed; Module 6 only | business_problem.md |
+| E-06 | MES/SCADA/ERP/CMMS, machine/shift identifiers, reason codes, planned vs unplanned stops, quality/rework, work orders, timestamps are possible sources/topics. Not confirmed to exist. | UNKNOWN (discovery leads, NOT facts) | business_problem.md, "Discovery leads" |
+| E-07 | Predicting unplanned downtime or forecasting throughput may be viable later candidates (facilitator suggestion, not prescribed; Module 6 only). | HYPOTHESIS (see D-01) | business_problem.md, "Possible Module 6 direction" |
 
 ## 2. Missing inputs (all UNKNOWN)
 | ID | Missing input | Why it matters | Discovery question | Priority |
@@ -38,7 +38,7 @@
 | C-02 | The brief names both "output" and "reliability" as outcomes. Reliability is not necessarily the cause of missed output. | Output is the primary outcome candidate; reliability is treated as a hypothesised driver. Needs leader confirmation (G-02). |
 | C-03 | "Participant instruction" forbids inferring systems/KPIs, while discovery leads list candidate systems. | Systems appear only as labelled candidates and logical placeholders, never as confirmed. |
 | C-04 | The complication is about inconsistent coding, but the brief says nothing on whether codes are recorded manually or automatically. | UNKNOWN (G-07). Only the stated fact is used. |
-| C-05 | `templates/domain_scenarios/manufacturing.md` and `inputs/business_problem.md` carry the same text apart from the title and ordering (no content conflict). | No action. |
+| C-05 | `templates/domain_scenarios/manufacturing.md` and `inputs/business_problem.md` carry the same sentences in the same order; only the heading/title format differs (no content conflict). | No action. |
 
 ## 4. Unsupported claims to avoid (not to be stated as fact)
 - Any root cause (e.g. equipment age, maintenance practice, scheduling quality, operator behaviour).

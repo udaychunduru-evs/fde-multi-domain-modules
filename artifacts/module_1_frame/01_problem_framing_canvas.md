@@ -3,7 +3,7 @@
 - **Purpose:** Turn the vague symptom into a structured, testable problem frame without prescribing technology.
 - **Audience:** FDE team, instructor, later the client sponsor.
 - **Decision supported:** Whether the problem, users, outcomes and boundary are clear enough to start Module 2 discovery.
-- **Status:** DRAFT v0.1 (2026-12-30).
+- **Status:** DRAFT v0.2 (2026-12-30; see `06_change_log.md`).
 - **Owner:** FDE team. Client process owner: UNKNOWN (G-04).
 - **Evidence references:** E-01..E-07 and gaps G-xx in `00_input_gap_analysis.md`; registers `evidence_register.csv`, `assumptions_unknowns.csv`.
 
@@ -27,12 +27,14 @@ Labels: PF = PROVIDED-FACT, AS = ASSUMPTION, HY = HYPOTHESIS, UK = UNKNOWN, RC =
 The symptom is the variation between runs that go as planned and runs that do not. The canvas treats that variation as the thing to explain.
 
 ## 3. Users and stakeholders
-| Role | Interest | Label / Ref |
+Only the existence of these groups, and the interests marked PF, come from the brief. Responsibilities are hypotheses to validate in Module 2.
+
+| Role | Interest / responsibility | Label / Ref |
 |---|---|---|
 | Leaders / management | Want a clearer view of factors affecting output and reliability | PF, E-04 (individuals UNKNOWN, G-02) |
-| Production line teams and operators | Record downtime and reason codes; run the lines | HY: they are primary data creators. Role evidence: E-05 implies operators code downtime |
-| Maintenance teams | Respond to and prevent interruptions | PF existence, E-02; responsibilities UK |
-| Planning team | Set schedules and targets | PF existence, E-02; responsibilities UK |
+| Production line teams and operators | Operators use downtime reason codes (PF, E-05). Whether they run the lines and record all stops is an assumption | PF for coding use, E-05; HY for wider role |
+| Maintenance teams | Hypothesised: respond to and prevent interruptions | PF for existence, E-02; HY for responsibilities, UNKNOWN |
+| Planning team | Hypothesised: set schedules. Who sets the targets is UNKNOWN (G-01) | PF for existence, E-02; HY for responsibilities, UNKNOWN |
 | Quality, supply and IT/OT data owners | Possibly involved | UK; discovery leads only (E-06) |
 
 Process owner: UNKNOWN (G-04).

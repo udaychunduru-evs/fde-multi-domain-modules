@@ -3,7 +3,7 @@
 - **Purpose:** Propose one small, testable intervention to learn from, without claiming a root cause or prescribing technology.
 - **Audience:** Client sponsor (once confirmed), FDE team, instructor.
 - **Decision supported:** Whether to run a bounded diagnostic step in Module 2 before any larger design.
-- **Status:** DRAFT v0.1 (2026-12-30). Everything here is a RECOMMENDATION or HYPOTHESIS.
+- **Status:** DRAFT v0.2 (2026-12-30; see `06_change_log.md`). Everything here is a RECOMMENDATION or HYPOTHESIS.
 - **Owner:** FDE team. Client sponsor/owner: UNKNOWN (G-02, G-04).
 - **Evidence references:** E-01..E-05; H-01..H-05; loop R3 in `03_causal_loop_diagram.md`.
 
@@ -34,7 +34,7 @@ Thresholds for "material" are UNKNOWN and set with the sponsor. No numeric targe
 | Risk | Mitigation (RECOMMENDATION) |
 |---|---|
 | Coding review is seen as auditing operators | Frame as definition quality, not individual performance; no operator-level reporting until purpose and access are agreed |
-| Personal or sensitive data in sampled records | Use masked or synthetic data; flag purpose, access, retention for human review |
+| Personal or sensitive data in sampled records (operator or shift identifiers) | Use masked or synthetic data; flag purpose, consent, access, residency and retention for human review before any sampling (G-10, all UNKNOWN) |
 | Records are too sparse or absent to sample | Record as a finding; use structured interviews and observation in Module 2 |
 | Anchoring on downtime and missing planning or supply causes | Keep H-02 and boundary-edge items open |
 | Definitions agreed on paper but not used | Check practice on the floor, not only the documented code list |

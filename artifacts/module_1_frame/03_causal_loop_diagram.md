@@ -3,7 +3,7 @@
 - **Purpose:** Show feedback loops, delays and incentives that may sustain missed targets, so Module 2 can test them.
 - **Audience:** FDE team, instructor.
 - **Decision supported:** Which mechanisms to investigate first and what evidence would separate symptoms from causes.
-- **Status:** DRAFT v0.1 (2026-12-30). **Every causal link is a HYPOTHESIS.** No link is evidenced. No root cause is claimed.
+- **Status:** DRAFT v0.2 (2026-12-30; see `06_change_log.md`). **Every causal link is a HYPOTHESIS.** No link is evidenced. No root cause is claimed.
 - **Owner:** FDE team.
 - **Evidence references:** E-01..E-05; `01_problem_framing_canvas.md` H-01..H-05.
 
@@ -48,7 +48,7 @@ flowchart TB
 | R1 Firefighting | Reinforcing | UD → Reactive load → less Preventive time → UD | Time spent on breakdowns crowds out prevention, causing more breakdowns | H-01 |
 | R2 Schedule pressure | Reinforcing | Gap → Pressure → Schedule changes → UD → Output → Gap | Recovery attempts destabilize runs | H-02 |
 | R3 Data trust | Reinforcing | UD → Coding pressure → Record reliability → Clarity → Targeted fixes (delay) → UD | Poor coding blocks the learning that would cut stops | H-03, H-05 |
-| B1 Corrective action | Balancing | Clarity → Targeted fixes → UD | If records are trusted, fixes reduce stops | H-05 |
+| B1 Corrective-action leg (of R3) | Balancing leg, not a separate closed loop | Clarity → Targeted fixes → UD (links H-C13, H-C14) | If records are trusted, fixes reduce stops. It closes only through the R3 chain (UD → Coding pressure → Record reliability → Clarity), so there are **3 closed loops (R1, R2, R3)** and one balancing leg | H-05 |
 
 R3 is the loop most directly tied to the stated complication (E-05), but the complication does not itself prove any link in R3.
 
@@ -56,6 +56,7 @@ R3 is the loop most directly tied to the stated complication (E-05), but the com
 | Link | Hypothesis | Label | Confirming evidence | Refuting evidence |
 |---|---|---|---|---|
 | H-C1 | More unplanned stops reduce output vs plan | HYPOTHESIS | Missed runs coincide with stop time | Stops absorbed without missing plan |
+| H-C2 | An output shortfall widens the gap to target (largely definitional; included for completeness) | HYPOTHESIS | Gap to target is computed from per-run plan vs actual and moves with output | Target is unrelated to run output (for example set on a different basis or period) |
 | H-C3, C4 | Missing targets raises pressure and schedule changes | HYPOTHESIS | Schedule change log rises after shortfalls | Schedules stable after shortfalls |
 | H-C5 | Schedule changes raise later stops (delayed) | HYPOTHESIS | Stops cluster after changes or changeovers | No pattern after changes |
 | H-C6, C7, C8 | Stops load maintenance and reduce prevention, raising later stops | HYPOTHESIS | Work-order mix shifts to reactive with preceding stops | Preventive time unaffected by stop volume |
