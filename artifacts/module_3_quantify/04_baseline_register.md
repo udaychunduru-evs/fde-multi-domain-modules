@@ -3,11 +3,11 @@
 - **Purpose:** State, for each proposed metric, what the baseline is, how it is known (observed, derived, assumed, synthetic, unknown) and how it will be obtained.
 - **Audience:** FDE team, instructor, sponsor.
 - **Decision supported:** Whether any benefit can be claimed against a credible baseline.
-- **Status:** DRAFT v0.1 (2026-12-30). **No quantitative baseline exists.** Two qualitative baselines come from the brief. Every other value is UNKNOWN.
+- **Status:** DRAFT v0.2 (2026-12-30; see 10_change_log.md). **No quantitative baseline exists.** Two qualitative baselines come from the brief. Every other value is UNKNOWN.
 - **Owner:** FDE team. Baseline data owners: UNKNOWN.
 - **Evidence references:** E-01, E-05, E-10; `03_metric_dictionary.md`; data requests DR-1..DR-7 in `module_2_discover/01_discovery_plan.md`.
 
-Allowed labels per row: OBSERVED (client record, with file/system and location), DERIVED (formula and inputs shown), ASSUMED (validation method stated), SYNTHETIC (never client evidence), UNKNOWN. Synthetic datasets in `data/synthetic/` are generic and are not used here.
+Allowed labels per row: OBSERVED (client record, with file/system and location), DERIVED (formula and inputs shown), ASSUMED (validation method stated), SYNTHETIC (never client evidence), UNKNOWN. These map to the project labels OBSERVED-EVIDENCE, DERIVED, ASSUMPTION, SYNTHETIC-DATA and UNKNOWN. Synthetic datasets in `data/synthetic/` are generic and are not used here.
 
 ## Register
 | Metric | Baseline value | Label | Period | Evidence | Needed to establish | Data request | Blocking dependency |
@@ -28,6 +28,11 @@ Allowed labels per row: OBSERVED (client record, with file/system and location),
 | MET-14 Report agreement rate | UNKNOWN | UNKNOWN | UNKNOWN | none | Two leader reports for the same period | DR-5 | G-09 |
 | MET-15 Reporting latency | UNKNOWN | UNKNOWN | UNKNOWN | none | Event or period timestamps vs report availability | DR-5 | G-09 |
 | MET-16 Guardrails | UNKNOWN | UNKNOWN | UNKNOWN | none | Guardrail definitions | none | G-30 |
+| MET-17 Reconciliation effort | UNKNOWN | UNKNOWN | UNKNOWN | none | Time log or observation of reconciliation effort | none yet | G-24, VS-3 |
+| MET-18 Buffer level | UNKNOWN | UNKNOWN | UNKNOWN | none | Buffer stock and WIP with policy rationale | none yet | G-29 |
+| MET-19 Avoidable cost per stop | UNKNOWN | UNKNOWN | UNKNOWN | none | Cost records attributable to stops | none yet | G-23 |
+| MET-20 Scheduled hours at limiting resource | UNKNOWN | UNKNOWN | UNKNOWN | none | Scheduled time; identification of the limiting resource | DR-1, DR-3 | PC-01, G-03 |
+| MET-21 Good output rate at limiting resource | UNKNOWN | UNKNOWN | UNKNOWN | none | Good units and run-hours at the limiting resource | DR-1 | PC-01 |
 
 ## Baseline quality rules (RECOMMENDATION)
 1. A baseline needs a **window** long enough to include normal variation and a **named source** (system/file, location, extract date).
@@ -38,4 +43,4 @@ Allowed labels per row: OBSERVED (client record, with file/system and location),
 6. Report the sample size and missingness with every baseline.
 
 ## Gaps and next action
-MET-10, MET-11 and MET-16 have no data request covering all their inputs (rework records, standard rate and guardrail definitions are not yet requested). Several other metrics also need standards (scheduled time, plan basis) that the client has not provided. Next: send DR-1 and DR-3 (masked), confirm G-27 history window, and resolve G-28. Owner: FDE team.
+MET-10, MET-11, MET-16, MET-17, MET-18 and MET-19 have no data request covering all their inputs (rework records, standard rate and guardrail definitions are not yet requested). Several other metrics also need standards (scheduled time, plan basis) that the client has not provided. Next: send DR-1 and DR-3 (masked), confirm G-27 history window, and resolve G-28. Owner: FDE team.

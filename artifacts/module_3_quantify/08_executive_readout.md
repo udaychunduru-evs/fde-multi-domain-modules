@@ -3,9 +3,18 @@
 - **Purpose:** Give leaders a short, honest account of what can and cannot yet be measured or valued, and what is needed to proceed.
 - **Audience:** Client sponsor and leaders (sponsor identity UNKNOWN, G-02); FDE team and instructor review first.
 - **Decision supported:** Whether to fund a bounded measurement phase and what to provide to make a value case possible (DEC-08).
-- **Status:** DRAFT v0.1 (2026-12-30). Contains **no financial figures** because none can be supported.
+- **Status:** DRAFT v0.2 (2026-12-30; see 10_change_log.md). Contains **no financial figures** because none can be supported.
 - **Owner:** FDE team. Client approver: UNKNOWN.
 - **Evidence references:** `00_` to `07_` in this folder; Modules 1 and 2.
+
+## Summary in plain terms
+- Targets are being missed and leaders want a clearer view; downtime codes are used inconsistently across shifts. These come from the client brief and are not yet checked against records.
+- No run, stop, cost or margin data has been received, so no baseline, benefit or return can honestly be stated.
+- We propose to agree definitions, test how consistently stops are coded on masked records, and measure plan attainment first.
+- Whether stoppage is a major cause, and whether recovered time could be sold, are open questions we can answer once data arrives.
+- We recommend a bounded measurement phase now and no investment decision yet.
+
+*The detailed sections below use short reference codes (for example G-28, MET-04) so the review team can trace each point; see the reference key at the end.*
 
 ## 1. Situation (client-stated)
 - Production targets are being missed. Some runs complete as planned; others suffer delays and unexpected interruptions (E-01, E-03).
@@ -27,7 +36,7 @@
 - **Drivers:** unplanned stop time and frequency, response and restore time, on-time completion, late starts, schedule changes, speed, reactive maintenance share.
 - **Trust measures:** coding consistency, uncoded share, report agreement and report timeliness.
 - **Guardrails:** first-pass yield, safety and other measures that must not worsen (to be named, G-30).
-- Eight decisions have been identified where better information could help (planning, re-planning, stop response, maintenance mix, in-run intervention, code governance, performance review, investment). Who takes each is not yet known.
+- Eight decisions are hypothesised as places where better information could help (planning, re-planning, stop response, maintenance mix, in-run intervention, code governance, performance review, investment). Who takes each is not yet known.
 
 ## 4. How value could arise (hypotheses, not claims)
 | Possible source | Type | Condition |
@@ -73,6 +82,9 @@ Whether any of these is material is unknown. In particular, downtime is a hypoth
 
 ## 9. Next steps
 Agree definitions and sponsor inputs; run Phase 0 to 3 of the discovery plan; fill baselines; enter inputs; compute and review the case; then proceed to architecture (Module 4) on the validated needs.
+
+## Reference key
+E- facts and observations from the brief; G- open questions; H-/VH- hypotheses (testing and value); MET- proposed metrics; DEC- decisions; DR- data requests; K- constraints; PC- suspected process constraints. Full definitions are in the register files of Modules 1 to 3.
 
 ## Gaps
 This readout is limited by the evidence in section 2. It should be re-issued as v0.2 when the first baseline data arrives.

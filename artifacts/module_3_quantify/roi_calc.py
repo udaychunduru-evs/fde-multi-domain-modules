@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Compute the ROI streams in 07_roi_model.md from roi_assumptions.csv.
+"""Compute the ROI streams in 07_roi_model.md from an assumptions CSV.
 
-Reads only roi_assumptions.csv (same folder). Blank values stay blank:
-nothing is defaulted. A stream is computed only if all its inputs are present.
+CONFIDENTIALITY: do not commit client financial values. Keep the real inputs in a
+private copy OUTSIDE the repository (or a file named *.private.csv, which is
+git-ignored) and pass its path:  python -I roi_calc.py /path/to/inputs.csv
+The committed roi_assumptions.csv must stay blank.
+
+Behaviour: blank values stay blank and nothing is defaulted. A stream is computed
+only if all its inputs are present. Inputs are validated (numeric, ratios in
+[0, 1], positive whole-year horizon); invalid input stops the run with a message.
 Totals are flagged PARTIAL when a benefit stream is missing.
-Run: python -I roi_calc.py [path/to/roi_assumptions.csv]
 """
 import csv
 import sys
@@ -16,20 +21,53 @@ STREAMS = {  # name: (inputs, function)
     "B3 capacity released (P&L, recurring)": (["AP-10", "AP-11", "AP-12", "AP-13"], lambda p: p["AP-10"] * p["AP-11"] * p["AP-12"] * p["AP-13"]),
     "B4 buffer carrying saving (P&L, recurring)": (["AP-14", "AP-15", "AP-16"], lambda p: p["AP-14"] * p["AP-15"] * p["AP-16"]),
 }
+WC_NAME = "W1 working-capital release (one time, not P&L)"
 WC = (["AP-14", "AP-15"], lambda p: p["AP-14"] * p["AP-15"])
+RATIOS = {"AP-02", "AP-03", "AP-04", "AP-08", "AP-11", "AP-13", "AP-16", "AP-21"}  # must lie in [0, 1]
+ANY_SIGN = {"AP-06"}  # margin per unit may be negative
 DEFAULT_PATH = Path(__file__).resolve().parent / "roi_assumptions.csv"
 
 
+def parse_column(rows, col, errors):
+    out = {}
+    for row in rows:
+        raw = (row.get(col) or "").strip()
+        if not raw:
+            continue
+        pid = row["param_id"]
+        try:
+            out[pid] = float(raw)
+        except ValueError:
+            errors.append(f"{pid} {col}: '{raw}' is not a number")
+    return out
+
+
+def validate(vals, col, errors):
+    for pid, v in vals.items():
+        if pid in RATIOS and not 0 <= v <= 1:
+            errors.append(f"{pid} {col}: {v} must be between 0 and 1")
+        elif pid == "AP-19" and (v < 1 or v != int(v)):
+            errors.append(f"{pid} {col}: {v} must be a whole number of years, at least 1")
+        elif pid == "AP-20" and v <= -1:
+            errors.append(f"{pid} {col}: {v} must be greater than -1")
+        elif pid not in RATIOS and pid not in ANY_SIGN and pid not in ("AP-19", "AP-20") and v < 0:
+            errors.append(f"{pid} {col}: {v} must not be negative")
+
+
 def load(path):
-    params, meta = {}, {}
+    errors = []
     with open(path, encoding="utf-8", newline="") as f:
-        for row in csv.DictReader(f):
-            meta[row["param_id"]] = row
-            for col in ("value", "low", "high"):
-                raw = (row.get(col) or "").strip()
-                if raw:
-                    params.setdefault(col, {})[row["param_id"]] = float(raw)
-    return params.get("value", {}), params.get("low", {}), params.get("high", {}), meta
+        rows = list(csv.DictReader(f))
+    cols = {c: parse_column(rows, c, errors) for c in ("value", "low", "high")}
+    for c, vals in cols.items():
+        validate(vals, c, errors)
+    p = cols["value"]
+    if "AP-02" in p and "AP-03" in p and p["AP-03"] > p["AP-02"]:
+        errors.append("AP-03 (reduction) must not exceed AP-02 (baseline unplanned stop share)")
+    for pid in set(cols["low"]) & set(cols["high"]):
+        if cols["low"][pid] > cols["high"][pid]:
+            errors.append(f"{pid}: low is greater than high")
+    return p, cols["low"], cols["high"], errors
 
 
 def missing(need, p):
@@ -47,25 +85,29 @@ def compute(p):
     m = missing(WC[0], p)
     out["wc"] = None if m else WC[1](p)
     if m:
-        out["missing"]["W1 working-capital release (one time, not P&L)"] = m
-    need = ["AP-17", "AP-18", "AP-19", "AP-20", "AP-21"]
-    m = missing(need, p)
-    out["cost_missing"] = m
-    if out["streams"] and not m:
-        net = p["AP-21"] * sum(out["streams"].values()) - p["AP-18"]
-        out["net"] = net
-        T, r = p["AP-19"], p["AP-20"]
-        out["npv"] = -p["AP-17"] + sum(net / (1 + r) ** t for t in range(1, int(T) + 1))
-        out["payback"] = p["AP-17"] / net if net > 0 else None
-        out["roi"] = (T * net - p["AP-17"]) / p["AP-17"] if p["AP-17"] else None
-        out["partial"] = bool(out["missing"].keys() - {"W1 working-capital release (one time, not P&L)"})
+        out["missing"][WC_NAME] = m
+    out["net_missing"] = missing(["AP-18", "AP-21"], p)
+    out["full_missing"] = missing(["AP-17", "AP-19", "AP-20"], p)
+    out["partial"] = bool(set(out["missing"]) - {WC_NAME})
+    if out["streams"] and not out["net_missing"]:
+        out["net"] = p["AP-21"] * sum(out["streams"].values()) - p["AP-18"]
+        if not out["full_missing"]:
+            T, r = int(p["AP-19"]), p["AP-20"]
+            out["npv"] = -p["AP-17"] + sum(out["net"] / (1 + r) ** t for t in range(1, T + 1))
+            out["payback"] = p["AP-17"] / out["net"] if out["net"] > 0 else None
+            out["roi"] = (T * out["net"] - p["AP-17"]) / p["AP-17"] if p["AP-17"] else None
     return out
 
 
 def main(path):
-    p, low, high, _ = load(path)
+    p, low, high, errors = load(path)
+    if errors:
+        print("INPUT ERROR: nothing computed.")
+        for e in errors:
+            print("  - " + e)
+        sys.exit(2)
     if not p:
-        print("NOT COMPUTABLE: roi_assumptions.csv has no values. Nothing is defaulted.")
+        print("NOT COMPUTABLE: no values entered. Nothing is defaulted.")
         return
     res = compute(p)
     for name, v in res["streams"].items():
@@ -73,31 +115,37 @@ def main(path):
     for name, m in res["missing"].items():
         print(f"NOT COMPUTABLE: {name}; missing {', '.join(m)}")
     if res["wc"] is not None:
-        print(f"W1 working-capital release (one time, not P&L): {res['wc']:,.2f} (reported separately)")
-    if "net" not in res:
-        print(f"NOT COMPUTABLE: totals; need at least one benefit stream and {', '.join(res['cost_missing']) or 'costs'}")
-        return
+        print(f"{WC_NAME}: {res['wc']:,.2f} (reported separately; not in NPV or ROI)")
     tag = " (PARTIAL: some benefit streams missing)" if res["partial"] else ""
+    if not res["streams"]:
+        print("NOT COMPUTABLE: net recurring benefit; no benefit stream has all its inputs")
+        return
+    if res["net_missing"]:
+        print(f"NOT COMPUTABLE: net recurring benefit; missing {', '.join(res['net_missing'])}")
+        return
     print(f"Net recurring benefit per year{tag}: {res['net']:,.2f}")
-    print(f"NPV of P&L effects{tag}: {res['npv']:,.2f}")
-    print("Payback (years): " + (f"{res['payback']:.2f}" if res["payback"] else "n/a (net not positive)"))
-    print("Simple ROI: " + (f"{res['roi']:.2f}" if res["roi"] is not None else "n/a"))
-    swings = []
-    for pid in sorted(set(low) & set(high)):
-        vals = {}
-        for label, v in (("low", low[pid]), ("high", high[pid])):
-            q = dict(p)
-            q[pid] = v
-            r2 = compute(q)
-            vals[label] = r2.get("net")
-        if None not in vals.values():
-            swings.append((abs(vals["high"] - vals["low"]), pid, vals["low"], vals["high"]))
-    if swings:
-        print("One-way sensitivity on net recurring benefit (largest swing first):")
-        for sw, pid, lo, hi in sorted(swings, reverse=True):
-            print(f"  {pid}: low {lo:,.2f} | high {hi:,.2f} | swing {sw:,.2f}")
+    if res["full_missing"]:
+        print(f"NOT COMPUTABLE: NPV, payback, ROI; missing {', '.join(res['full_missing'])}")
     else:
-        print("Sensitivity: no input has both low and high values.")
+        print(f"NPV of P&L effects{tag}: {res['npv']:,.2f}")
+        print("Payback (years): " + (f"{res['payback']:.2f}" if res["payback"] is not None else "n/a (net not positive)"))
+        print("Simple ROI: " + (f"{res['roi']:.2f}" if res["roi"] is not None else "n/a (one-time cost is zero)"))
+    swings = []
+    for pid in sorted(set(low) & set(high) & set(p)):
+        r = {}
+        for label, v in (("low", low[pid]), ("high", high[pid])):
+            r[label] = compute({**p, pid: v})
+        nets = [r[k].get("net") for k in ("low", "high")]
+        if None not in nets:
+            npvs = [r[k].get("npv") for k in ("low", "high")]
+            swings.append((abs(nets[1] - nets[0]), pid, nets, npvs))
+    if swings:
+        print("One-way sensitivity (largest swing in net recurring benefit first):")
+        for sw, pid, nets, npvs in sorted(swings, reverse=True):
+            npv_txt = f" | NPV low {npvs[0]:,.2f} high {npvs[1]:,.2f}" if None not in npvs else ""
+            print(f"  {pid}: net low {nets[0]:,.2f} high {nets[1]:,.2f} | swing {sw:,.2f}{npv_txt}")
+    else:
+        print("Sensitivity: no entered input has both low and high values.")
 
 
 if __name__ == "__main__":

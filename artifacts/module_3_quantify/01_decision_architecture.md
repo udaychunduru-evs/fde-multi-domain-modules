@@ -3,7 +3,7 @@
 - **Purpose:** Identify the decisions that must improve, who takes them, how often, with what information, and which KPI each decision uses.
 - **Audience:** FDE team, instructor, sponsor.
 - **Decision supported:** Which decisions and KPIs Module 3 should measure first, and the traceability from business outcome to workflow step to KPI.
-- **Status:** DRAFT v0.1 (2026-12-30). **The decision list is a HYPOTHESIS** derived from the Module 2 journey (itself unvalidated). Decision-makers, cadence and current information are UNKNOWN.
+- **Status:** DRAFT v0.2 (2026-12-30; see 10_change_log.md). **The decision list is a HYPOTHESIS** derived from the Module 2 journey (itself unvalidated). Decision-makers, cadence and current information are UNKNOWN.
 - **Owner:** FDE team. Decision owners: UNKNOWN (G-02, G-04, G-19).
 - **Evidence references:** E-01..E-05; `module_2_discover/06_journey_map.md`, `05_personas.md`, `07_capability_map.md`; M1 outcome A-01.
 
@@ -46,10 +46,10 @@ All links are hypotheses.
 | DEC-02 | Release, sequence and re-plan runs | Planning, production management (SH-02, SH-03) | UNKNOWN | Schedule period; disruption | S-02 / P-04 | MET-02, MET-03, MET-09 | UNKNOWN | Re-plans may reflect unreliable equipment (R2) | HYPOTHESIS |
 | DEC-03 | Prioritise and dispatch stop response | Maintenance, supervisors (SH-04, SH-06) | UNKNOWN | Stop event | S-04, S-05 / P-03 | MET-05, MET-06, MET-07 | UNKNOWN | Poor stop information slows response (DP-05) | HYPOTHESIS |
 | DEC-04 | Balance reactive and preventive maintenance | Maintenance planners (SH-06) | UNKNOWN | Maintenance planning cycle | S-05 / P-03 | MET-04, MET-08 | UNKNOWN | Reactive load crowds out prevention (R1) | HYPOTHESIS |
-| DEC-05 | Intervene when a run is at risk | Supervisors, production management (SH-02, SH-04) | UNKNOWN | In-run signal | S-03 / P-02 | MET-01, MET-03, MET-05 | UNKNOWN | Risk seen late or not at all (G-19) | HYPOTHESIS |
+| DEC-05 | Intervene when a run is at risk | Supervisors, production management (SH-02, SH-04) | UNKNOWN | In-run signal | S-03 / P-02 | MET-01, MET-03, MET-05, MET-10, MET-11 | UNKNOWN | Risk seen late or not at all (G-19) | HYPOTHESIS |
 | DEC-06 | Define and govern downtime codes, then train | Production, maintenance, data owners (SH-02, SH-06, SH-08) | UNKNOWN | Definition review | S-06 / P-02 | MET-12, MET-13 | UNKNOWN | Ambiguous definitions (PC-04). **Definitions come before training or comparison (K-02).** | HYPOTHESIS |
-| DEC-07 | Review performance and choose the improvement focus | Leaders, production management (SH-01, SH-02) | UNKNOWN | Reporting cycle | S-08, S-09 / P-01 | MET-01, MET-04, MET-14, MET-15 | UNKNOWN | Reports may disagree or lag (H-05) | HYPOTHESIS |
-| DEC-08 | Approve investment in measurement or analytics | Leaders, finance (SH-01; finance UNKNOWN) | UNKNOWN | Business case | S-09 | ROI model (`07_roi_model.md`) | UNKNOWN | No baseline to support a case (H-R4) | HYPOTHESIS |
+| DEC-07 | Review performance and choose the improvement focus | Leaders, production management (SH-01, SH-02) | UNKNOWN | Reporting cycle | S-08, S-09 / P-01 | MET-01, MET-04, MET-10, MET-14, MET-15, MET-16 | UNKNOWN | Reports may disagree or lag (H-05) | HYPOTHESIS |
+| DEC-08 | Approve investment in measurement or analytics | Leaders, finance (SH-01; finance UNKNOWN) | UNKNOWN | Business case | S-09 | ROI model (`07_roi_model.md`); value inputs MET-17 to MET-21 | UNKNOWN | No baseline to support a case (H-R4) | HYPOTHESIS |
 
 ## Decision quality questions (for Phase 1 interviews)
 For each decision: who takes it, on what information, how late, with what options, what happens if wrong, and how would anyone know it was better. These replace the "Hypothesised weakness" column when answered.

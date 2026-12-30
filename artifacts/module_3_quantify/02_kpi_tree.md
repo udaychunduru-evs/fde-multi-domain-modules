@@ -3,7 +3,7 @@
 - **Purpose:** Show how a primary outcome metric decomposes into driver metrics, and how data-trust metrics support them.
 - **Audience:** FDE team, instructor, sponsor.
 - **Decision supported:** Which metrics to define, baseline and track; where leaders look to explain a miss.
-- **Status:** DRAFT v0.1 (2026-12-30). **Structure is RECOMMENDATION. Every driver relationship is a HYPOTHESIS.** No metric has a baseline or target. Definitions are in `03_metric_dictionary.md` and are PROPOSED, not agreed.
+- **Status:** DRAFT v0.2 (2026-12-30; see 10_change_log.md). **Structure is RECOMMENDATION. Every driver relationship is a HYPOTHESIS.** No metric has a baseline or target. Definitions are in `03_metric_dictionary.md` and are PROPOSED, not agreed.
 - **Owner:** FDE team. Metric owners: UNKNOWN.
 - **Evidence references:** E-01, E-04, E-05; loops R1..R3; H-01..H-05; `01_decision_architecture.md`.
 
@@ -57,23 +57,30 @@ flowchart TB
 | Level | Metric | Role | Lead / lag | Linked hypothesis or loop | Decision (DEC) | Label |
 |---|---|---|---|---|---|---|
 | 0 | MET-01 Plan attainment | Primary outcome | Lag | A-01, E-01 | DEC-01, DEC-05, DEC-07 | RECOMMENDATION |
-| 1 | MET-04 Unplanned stop time share | Availability driver | Lag | H-01 | DEC-04, DEC-07 | HYPOTHESIS (driver) |
+| 1 | MET-04 Unplanned stop time share | Availability driver | Lag | H-01 | DEC-01, DEC-04, DEC-07 | HYPOTHESIS (driver) |
 | 1 | MET-02 On-time run completion | Schedule driver | Lag | H-02, R2 | DEC-02 | HYPOTHESIS |
-| 1 | MET-11 Speed ratio | Speed driver | Lag | H-01 (slow running) | DEC-05 | HYPOTHESIS |
-| 1 | MET-10 First-pass yield | Quality driver and guardrail | Lag | H-02 (rework) | DEC-05 | HYPOTHESIS |
-| 2 | MET-05 Unplanned stop frequency | Availability sub-driver | Lag | H-01 | DEC-03 | HYPOTHESIS |
+| 1 | MET-11 Speed ratio | Speed driver | Lag | H-01 (slow running) | DEC-01, DEC-05 | HYPOTHESIS |
+| 1 | MET-10 First-pass yield | Quality driver and guardrail | Lag | H-02 (rework) | DEC-05, DEC-07 | HYPOTHESIS |
+| 2 | MET-05 Unplanned stop frequency | Availability sub-driver | Lag | H-01 | DEC-03, DEC-05 | HYPOTHESIS |
 | 2 | MET-06 Time to respond | Availability sub-driver | Lead (for stop duration) | R1, DP-03 | DEC-03 | HYPOTHESIS |
 | 2 | MET-07 Time to restore | Availability sub-driver | Lag | R1 | DEC-03 | HYPOTHESIS |
-| 2 | MET-03 Late-start incidence | Schedule sub-driver | Lead | H-02, DP-01 | DEC-02 | HYPOTHESIS |
+| 2 | MET-03 Late-start incidence | Schedule sub-driver | Lead | H-02, DP-01 | DEC-02, DEC-05 | HYPOTHESIS |
 | 2 | MET-09 Schedule change rate | Schedule sub-driver | Lead | R2 | DEC-02 | HYPOTHESIS |
 | 2 | MET-08 Reactive maintenance share | Maintenance driver | Lead (for stops) | R1 | DEC-04 | HYPOTHESIS |
 | E | MET-12 Code consistency rate | Data-trust enabler | Lead (for trust) | H-03, R3, PQ-3 | DEC-06 | HYPOTHESIS |
 | E | MET-13 Uncoded or other share | Data-trust guardrail | Lead | H-03 | DEC-06 | HYPOTHESIS |
 | E | MET-14 Report agreement rate | Data-trust enabler | Lag | H-05, PQ-4 | DEC-07 | HYPOTHESIS |
 | E | MET-15 Reporting latency | Data-trust enabler | Lag | VS-4 | DEC-07 | HYPOTHESIS |
-| G | MET-16 Safety and other guardrails | Guardrail | — | G-30 | all | UNKNOWN |
+| G | MET-16 Safety and other guardrails | Guardrail | — | G-30 | all decisions (listed under DEC-07) | UNKNOWN |
+| V | MET-17 Reconciliation effort | Value input | — | VH-04 | DEC-08 | HYPOTHESIS |
+| V | MET-18 Buffer level | Value input | — | VH-07 | DEC-08 | HYPOTHESIS |
+| V | MET-19 Avoidable cost per stop | Value input | — | VH-08 | DEC-08 | HYPOTHESIS |
+| V | MET-20 Scheduled hours at limiting resource | Value input | — | VH-01 | DEC-08 | HYPOTHESIS |
+| V | MET-21 Good output rate at limiting resource | Value input | — | VH-01 | DEC-08 | HYPOTHESIS |
 
 ## How to read
+- The decision column here and the "Information needed" column in `01_decision_architecture.md` carry one agreed mapping (reconciled in v0.2). Change both together.
+- Value-input metrics (level V, not drawn in the diagram) trace the ROI inputs; they are not performance KPIs.
 - An arrow means "is hypothesised to influence", not "causes". No arrow is evidenced.
 - Plan attainment is lagging; leading metrics (time to respond, late starts, reactive share) are candidates for early warning only if validated.
 - Data-trust metrics are an enabler branch: they do not move output themselves. Their value runs through better decisions (DEC-06, DEC-07), which is why VH-03 is non-financial until a mechanism is evidenced.
