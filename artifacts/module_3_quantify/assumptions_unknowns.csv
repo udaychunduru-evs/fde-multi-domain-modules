@@ -1,0 +1,27 @@
+id,item,type,why_it_matters,validation_question,owner,status
+G-21,Value of one unit of good output (contribution margin) and whether lost output is recoverable,UNKNOWN,Converts recovered time to money (VH-01),What is margin per unit and can lost output be recovered or only lost?,UNKNOWN,Open
+G-22,Whether demand or capacity limits sales,UNKNOWN,Recovered capacity has value only if sellable,Is the plant sold out or demand-limited on the relevant products?,UNKNOWN,Open
+G-23,Avoidable cost per unplanned stop and how it is estimated today,UNKNOWN,Cost-avoidance benefit (VH-08),Which stop costs are avoidable and how are they measured?,UNKNOWN,Open
+G-24,Loaded labour cost and redeployment practice for reporting and reconciliation roles,UNKNOWN,Capacity-release benefit (VH-04),What rate applies and is released time redeployed or removed?,UNKNOWN,Open
+G-25,Intervention cost (one-time and recurring) and budget limits,UNKNOWN,Cost side of ROI,What budget and cost categories apply?,UNKNOWN,Open
+G-26,Finance owner discount or hurdle rate evaluation horizon approval thresholds,UNKNOWN,ROI method,Who owns the case and what rate and horizon apply?,UNKNOWN,Open
+G-27,Available history for runs stops work orders and plans (period and completeness),UNKNOWN,Baseline window,How far back are records complete and usable?,UNKNOWN,Open
+G-28,Owner and approval route for definitions: planned vs unplanned stop; scheduled start/end; run complete; good output,UNKNOWN,Gate for all duration-based metrics (K-02),Who approves definitions and where are they documented?,UNKNOWN,Open
+G-29,Buffer stock or WIP held because of unreliability,UNKNOWN,Working-capital hypothesis (VH-07),Do buffers exist because of disruption and how large are they?,UNKNOWN,Open
+G-30,Guardrails that must not worsen (safety quality compliance) and existing measures,UNKNOWN,Guardrail metric MET-16,Which measures must be protected?,UNKNOWN,Open
+C-09,Output vs reliability as primary outcome (carried from C-02),UNKNOWN,Chooses primary metric,Confirm with sponsor (G-01 G-02),FDE team,Open
+C-10,Downtime reduction creates value only if the stopped resource limits output and demand exists,UNKNOWN,Value realisation,Test PC-01 and G-22,FDE team,Open
+C-11,Coding consistency is an enabler with indirect value,UNKNOWN,Avoid overclaiming benefit (VH-03),Evidence a mechanism to cash before claiming value,FDE team,Open
+C-12,Duration metrics rely on timestamps that may be manually recorded,UNKNOWN,Reliability of MET-04 MET-06 MET-07,Check timestamp capture (G-13) and test against independent record,FDE team,Open
+A-05,Run is the grain for MET-01 MET-02 MET-03 MET-09 MET-10 MET-11 (extends A-02),ASSUMPTION,Metric grain,Confirm run definition (G-12),FDE team,Open
+A-06,Plan attainment is the primary outcome metric (extends A-01),ASSUMPTION,KPI tree root,Confirm with sponsor (G-01 G-02),FDE team,Open
+A-07,A limiting resource exists and is identifiable (extends PC-01),ASSUMPTION,Value logic for VH-01,Measure loss by resource,FDE team,Open
+VH-01,Reducing unplanned stop time at the limiting resource raises good output,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-02,Faster stop response shortens stop duration,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-03,Consistent codes improve attribution (non-financial enabler),HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-04,Less reconciliation effort releases staff time,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-05,Fewer re-plans improve run stability,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-06,More preventive and less reactive work reduces stops,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-07,Better reliability allows lower buffers (working capital),HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-08,Fewer stops avoid variable costs,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
+VH-09,Measurement frame value exceeds its cost,HYPOTHESIS,Value hypothesis; see 05_value_hypothesis_register.md,See confirming and refuting evidence in the register,FDE team,Open
