@@ -1,0 +1,26 @@
+id,item,type,why_it_matters,validation_question,owner,status
+PH-01,Runs follow the S-01..S-09 sequence with loop-backs via re-plan,HYPOTHESIS,Basis of journey and value stream,Does a process trace of sample runs match?,FDE team,Open
+PH-02,Delay and interruption originate at different steps,HYPOTHESIS,Changes intervention choice (H-02),Do run timelines separate late start from in-run stops?,FDE team,Open
+PH-03,Code inconsistency arises at S-06 from definition tool or time pressure,HYPOTHESIS,Targets the fix (H-03),Is coding consistent at entry or does it diverge later?,FDE team,Open
+PH-04,Stop information reaches decisions only via the coded downtime record,HYPOTHESIS,Single point of information failure,Are there other routes (verbal messaging)?,FDE team,Open
+PH-05,Shift handover affects how stops are recorded,HYPOTHESIS,Explains differences across shifts,Do differences concentrate at handover?,FDE team,Open
+PC-01,A limiting machine or line constrains output,HYPOTHESIS,Where to focus,Is loss concentrated at one resource?,FDE team,Open
+PC-02,Maintenance response capacity constrains recovery,HYPOTHESIS,Tests loop R1,Do stops wait for repair?,FDE team,Open
+PC-03,Schedule rigidity or re-planning constrains stability,HYPOTHESIS,Tests loop R2,Do re-plans precede loss?,FDE team,Open
+PC-04,Ambiguous definitions and code list constrain attribution,HYPOTHESIS,Links to E-05,Do re-coding results disagree?,FDE team,Open
+PC-05,Reporting latency or reconciliation constrains leaders' view,HYPOTHESIS,Links to H-05,Are reports late or in conflict?,FDE team,Open
+PC-06,Material availability constrains starts,HYPOTHESIS,Boundary question,Do starts wait for material?,FDE team,Open
+PC-07,Shift handover practice constrains consistency,HYPOTHESIS,Links to PH-05,Do differences concentrate at handover?,FDE team,Open
+G-11,Shift pattern handover practice and supervisors,UNKNOWN,E-05 is across shifts,How many shifts and how is handover done?,UNKNOWN,Open
+G-12,Definition and cadence of a production run and how it is scheduled,UNKNOWN,Grain for all metrics,What is a run and when is it late or complete?,UNKNOWN,Open
+G-13,How downtime is captured (manual automatic or both) and by whom,UNKNOWN,Mechanism behind E-05,Who enters what when and from which pick-list?,UNKNOWN,Open
+G-14,Maintenance practice: request dispatch work order preventive vs reactive,UNKNOWN,Tests loop R1,How are stops requested prioritised and recorded?,UNKNOWN,Open
+G-15,Changeover and start-up practice,UNKNOWN,Tests delay hypothesis H-02,How are changeovers planned and recorded?,UNKNOWN,Open
+G-16,Work done outside formal systems,UNKNOWN,Hidden data and rework,What is kept on paper spreadsheets or messaging?,UNKNOWN,Open
+G-17,Existing improvement initiatives audits or training on coding,UNKNOWN,Avoid duplicating work,What has been tried?,UNKNOWN,Open
+G-18,Who may be interviewed or observed and under what terms,UNKNOWN,Gate for primary evidence,Who authorises and under what labour safety and privacy terms?,UNKNOWN,Open
+G-19,Escalation and decision routes when a run is at risk,UNKNOWN,Decision architecture in Module 3,Who decides what and when?,UNKNOWN,Open
+G-20,Quality and rework recording and link to runs,UNKNOWN,Edge item from boundary,How are rejects and rework attributed to runs?,UNKNOWN,Open
+C-06,Established processes vs actual practice may differ,UNKNOWN,Documented vs real process,Compare documents with observation,FDE team,Open
+C-07,Shift differences in coding may be confounded by line product or staffing,UNKNOWN,Avoid false attribution to shifts,Check confounders before comparing shifts,FDE team,Open
+C-08,Run as unit of analysis is unverified (A-02),ASSUMPTION,Grain,Test in G-12,FDE team,Open
