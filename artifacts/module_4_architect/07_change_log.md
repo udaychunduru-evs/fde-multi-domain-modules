@@ -2,7 +2,7 @@
 
 - **Purpose:** Record every change made in response to `06_validation_review.md`, so v0.1 (commit `ecfbc16`) stays reconstructible.
 - **Audience:** FDE team, instructor.
-- **Status:** DRAFT v0.2 (2026-12-30). Gate approval (D-M4-06) still pending.
+- **Status:** DRAFT v0.2 (2026-12-30). Gate approved with accepted gaps (D-M4-06, 2026-12-30).
 - **Owner:** FDE team.
 - **Evidence:** DERIVED from the review findings; no new client evidence. All changes are RECOMMENDATION or relabelling.
 - **Assumptions:** A-11, A-12 added (below).

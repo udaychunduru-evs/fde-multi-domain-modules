@@ -2,7 +2,7 @@ System context, application landscape, integration blueprint and ADR.
 
 Save editable artifacts here. Label drafts and preserve approved versions.
 
-## Index (Module 4, DRAFT v0.2, gate approval pending)
+## Index (Module 4, v0.2, APPROVED with accepted gaps (D-M4-06))
 Technology-neutral. **No system is confirmed**; components are logical placeholders or candidate leads. No vendor or product is named. Every interface is proposed.
 
 | File | Content |
