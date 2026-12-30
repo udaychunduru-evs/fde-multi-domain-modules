@@ -2,7 +2,7 @@
 
 - **Purpose:** Record every change made in response to `05_validation_review.md`, so v0.1 (commit `9c62495`) stays reconstructible in Git history.
 - **Audience:** FDE team, instructor.
-- **Status:** DRAFT v0.2 (2026-12-30). Capstone gate pending.
+- **Status:** DRAFT v0.2 (2026-12-30). Capstone gate approved with accepted gaps (D-CAP-05, 2026-12-30).
 - **Owner:** FDE team.
 - **Evidence:** DERIVED from the review findings; no new client evidence. No Module 1 to 6 file was changed.
 - **Assumptions:** None added.

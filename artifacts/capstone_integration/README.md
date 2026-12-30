@@ -2,7 +2,7 @@
 
 - **Purpose:** Integrate the six approved modules: consolidated registers, end-to-end traceability, cross-module review, executive readout, client questions and phased recommendation.
 - **Audience:** FDE team, instructor, client sponsor.
-- **Status:** DRAFT v0.2 (2026-12-30; fixes from `05_validation_review.md`, see `06_change_log.md`). Capstone gate pending. Source modules are approved with accepted gaps at tags `m1-v0.2-approved` to `m6-v0.2-approved`.
+- **Status:** v0.2, APPROVED with accepted gaps (D-CAP-05, 2026-12-30). Tag `capstone-v0.2-approved`. Source modules are approved with accepted gaps at tags `m1-v0.2-approved` to `m6-v0.2-approved`.
 - **Owner:** FDE team.
 - **Evidence:** Derived from the module artifacts. No client data exists beyond five statements in the brief.
 - **Assumptions:** See consolidated register.
@@ -30,6 +30,7 @@ Approved files keep their "DRAFT v0.2" status lines on purpose; this table is th
 | 04_phased_recommendation.md | Phases 0 to 4 with gates, exit evidence and stop rules |
 | traceability_matrix.csv | Outcome to approval for DEC-01..DEC-08 |
 | accepted_gaps_ledger.csv | AG-01..AG-14 with status |
+| decision_log.csv | D-CAP-01..D-CAP-05 |
 | 05_validation_review.md | Validation review of v0.1 (no blocker; 1 new HIGH, 6 MEDIUM, 4 LOW) |
 | 06_change_log.md | v0.1 to v0.2 changes |
 | consolidated_evidence_register.csv | E-01..E-18 |
