@@ -1,0 +1,295 @@
+# M5-03 Data Contract Drafts
+# purpose: Specify what each data object must contain and guarantee before any feed is built.
+# audience: FDE team, instructor, client data owners, security.
+# status: DRAFT v0.1 (2026-12-30). ALL CONTRACTS ARE PROPOSED (RECOMMENDATION). Field names are LOGICAL
+#   names derived from M3 03_metric_dictionary.md and M4 DO-01..DO-09. They are NOT client fields.
+#   Every value marked UNKNOWN needs evidence from the source owner before the contract can be agreed.
+# evidence: E-05 (PROVIDED-FACT) for code inconsistency; everything else RECOMMENDATION or UNKNOWN.
+# assumptions: A-13 (linkable identifiers), A-14 (identity omitted at source or load), A-15 (history depth).
+# unknowns: G-41..G-50, G-31..G-40.
+# owner: FDE team drafts; data owner UNKNOWN for every contract (G-38).
+# next_action: Take each contract to its source owner; replace UNKNOWN; record agreement as AGREED only with owner and date.
+# rules:
+#   - batch is the default; streaming not justified (no decision latency evidence, G-36)
+#   - extraction read-only and one-way (D-M4-02)
+#   - no operator, technician or other personal identifier in any contract (ADR-002, D-M4-04)
+#   - shift is an attribute, but shift-level views stay blocked until K-02 is met (D-M2-03, D-M3-09)
+#   - sensitivity values are the team's risk view, not a client classification (G-10)
+#   - contract_status values: DRAFT, AGREED (none yet)
+
+version: 0.1
+contracts:
+
+  - id: DC-01
+    name: Run
+    data_object: DO-01
+    contract_status: DRAFT
+    source: {inventory: [SRC-01, SRC-02], system_of_record: UNKNOWN, owner: UNKNOWN, interfaces: [IF-01, IF-02]}
+    consumers: [LC-07, LC-08, LC-09]
+    purpose: Plan versus actual output, schedule adherence, speed and scheduled time per resource
+    metrics: [MET-01, MET-02, MET-03, MET-09, MET-11, MET-20, MET-21]
+    grain: one row per production run per resource (RECOMMENDATION; actual grain UNKNOWN, G-41)
+    keys: {primary: run_id, foreign: [resource_id], stability: UNKNOWN (G-45)}
+    fields:
+      - {name: run_id, type: string, required: true, semantics: unique run identifier, proposed: true}
+      - {name: resource_id, type: string, required: true, semantics: line or machine the run uses, proposed: true}
+      - {name: planned_start, type: timestamp, required: true, semantics: planned start, proposed: true}
+      - {name: planned_end, type: timestamp, required: true, semantics: planned end, proposed: true}
+      - {name: actual_start, type: timestamp, required: true, semantics: actual start, proposed: true}
+      - {name: actual_end, type: timestamp, required: false, semantics: actual end; null while run is open, proposed: true}
+      - {name: planned_quantity, type: decimal, unit: UNKNOWN, required: true, semantics: planned good quantity, proposed: true}
+      - {name: good_quantity, type: decimal, unit: UNKNOWN, required: false, semantics: good output; definition pending (G-28), proposed: true}
+      - {name: closed_flag, type: boolean, required: true, semantics: run completed, proposed: true}
+      - {name: schedule_change_events, type: list, required: false, semantics: count and time of schedule changes per run, proposed: true}
+      - {name: scheduled_production_minutes, type: integer, required: false, semantics: "available production time basis for MET-04 and MET-20; definition UNKNOWN (G-28, DR-8)", proposed: true}
+      - {name: planned_stop_minutes, type: integer, required: false, semantics: planned stop time in the period; definition UNKNOWN, proposed: true}
+    excluded_fields: [operator_id, operator_name, crew_member]
+    freshness_sla: UNKNOWN (batch; interval set from decision latency, G-36)
+    completeness_sla: UNKNOWN
+    quality_rules:
+      - {id: QR-01-1, rule: run_id is unique and not null, severity: critical}
+      - {id: QR-01-2, rule: actual_end is not before actual_start, severity: critical}
+      - {id: QR-01-3, rule: every run links to one known resource_id in DC-05, severity: critical}
+      - {id: QR-01-4, rule: closed runs have good_quantity present, severity: high}
+      - {id: QR-01-5, rule: plan and actual run ids match; unmatched ids reported, severity: high}
+    sensitivity: business-confidential
+    residency: UNKNOWN (G-35)
+    retention: UNKNOWN; for human review (G-48)
+    versioning: contract version plus definition version (DC-05) stored with each load; no in-place edits
+    schema_change_control: UNKNOWN (G-49); proposal is notice before change and a new contract version
+    failure_handling: reject and quarantine invalid records; partial load flagged; idempotent re-run
+    observability: counts in and out, rejects, freshness, plan-to-actual match rate (DO-09)
+
+  - id: DC-02
+    name: Stop event
+    data_object: DO-02
+    contract_status: DRAFT
+    source: {inventory: [SRC-01], system_of_record: UNKNOWN, owner: UNKNOWN, interfaces: [IF-01]}
+    consumers: [LC-07, LC-08, LC-09, LC-10]
+    purpose: Stop frequency, duration, class and reason; link to maintenance and runs
+    metrics: [MET-04, MET-05, MET-06, MET-07, MET-12, MET-13]
+    grain: one row per stop event (RECOMMENDATION; actual grain UNKNOWN; handling of stops spanning shifts or midnight UNKNOWN, G-45)
+    keys: {primary: stop_id, foreign: [run_id, resource_id], stability: UNKNOWN}
+    fields:
+      - {name: stop_id, type: string, required: true, semantics: unique stop identifier, proposed: true}
+      - {name: run_id, type: string, required: false, semantics: run in progress when stop began; may be missing (G-45), proposed: true}
+      - {name: resource_id, type: string, required: true, semantics: resource stopped, proposed: true}
+      - {name: stop_start, type: timestamp, required: true, semantics: start of stop; provenance UNKNOWN (G-42), proposed: true}
+      - {name: stop_end, type: timestamp, required: false, semantics: end of stop; null while open, proposed: true}
+      - {name: planned_class, type: enum, values: [planned, unplanned, unclassified], required: true, semantics: class per agreed definition (G-44), proposed: true}
+      - {name: reason_code, type: string, required: false, semantics: code from the versioned list in DC-05; raw value kept, proposed: true}
+      - {name: reason_code_list_version, type: string, required: true, semantics: version of the list in use at entry, proposed: true}
+      - {name: shift_label, type: string, required: false, semantics: shift per calendar; analysis by shift BLOCKED until K-02 is met, proposed: true}
+      - {name: entry_method, type: enum, values: [system, manual, unknown], required: false, semantics: how the timestamp was captured (G-42), proposed: true}
+    excluded_fields: [operator_id, operator_name, free_text_comment_with_names]
+    freshness_sla: UNKNOWN (batch, G-36)
+    completeness_sla: UNKNOWN
+    quality_rules:
+      - {id: QR-02-1, rule: stop_id is unique and not null, severity: critical}
+      - {id: QR-02-2, rule: stop_end is not before stop_start, severity: critical}
+      - {id: QR-02-3, rule: reason_code exists in the list version recorded; unknown values quarantined, severity: critical}
+      - {id: QR-02-4, rule: planned_class is not unclassified after the agreed close period, severity: high}
+      - {id: QR-02-5, rule: share of other or uncoded stops is reported as MET-13, severity: high}
+      - {id: QR-02-6, rule: stops do not overlap on the same resource unless the definition allows it, severity: high}
+      - {id: QR-02-7, rule: open stops older than an agreed age are flagged, severity: medium}
+    known_quality_evidence: Operators use inconsistent downtime reason codes across shifts (E-05, PROVIDED-FACT). Extent UNKNOWN.
+    sensitivity: may identify individuals through shift or role (G-10); no operator identity by design
+    residency: UNKNOWN (G-35)
+    retention: UNKNOWN; for human review (G-48)
+    versioning: reason-code list version stored with every stop; raw code never overwritten; recoding recorded as new rows in DC-06, not edits
+    schema_change_control: UNKNOWN (G-49)
+    failure_handling: quarantine invalid; never silently correct; partial load flagged
+    observability: stop counts in and out, rejects by rule, share unclassified, share other, link rate to runs
+
+  - id: DC-03
+    name: Maintenance work record
+    data_object: DO-03
+    contract_status: DRAFT
+    source: {inventory: [SRC-03], system_of_record: UNKNOWN, owner: UNKNOWN, interfaces: [IF-03]}
+    consumers: [LC-07, LC-08, LC-09]
+    purpose: Response and repair time, reactive versus preventive mix
+    metrics: [MET-06, MET-07, MET-08]
+    grain: one row per work order (RECOMMENDATION; UNKNOWN)
+    keys: {primary: work_id, foreign: [stop_id, resource_id], stability: UNKNOWN}
+    fields:
+      - {name: work_id, type: string, required: true, semantics: unique work identifier, proposed: true}
+      - {name: stop_id, type: string, required: false, semantics: related stop; link may be missing (G-45), proposed: true}
+      - {name: resource_id, type: string, required: true, semantics: resource worked on, proposed: true}
+      - {name: work_type, type: enum, values: [reactive, preventive, other, unclassified], required: true, semantics: per agreed taxonomy (G-14), proposed: true}
+      - {name: request_time, type: timestamp, required: false, semantics: time request raised, proposed: true}
+      - {name: work_start, type: timestamp, required: false, semantics: start of work, proposed: true}
+      - {name: work_end, type: timestamp, required: false, semantics: end of work, proposed: true}
+      - {name: work_hours, type: decimal, unit: hours, required: false, semantics: labour hours; role-level only, proposed: true}
+    excluded_fields: [technician_id, technician_name]
+    freshness_sla: UNKNOWN
+    completeness_sla: UNKNOWN
+    quality_rules:
+      - {id: QR-03-1, rule: work_id is unique and not null, severity: critical}
+      - {id: QR-03-2, rule: work_end is not before work_start, severity: critical}
+      - {id: QR-03-3, rule: link rate to stops is reported; unlinked orders flagged, severity: high}
+      - {id: QR-03-4, rule: work_type belongs to the agreed taxonomy, severity: high}
+    sensitivity: low to medium
+    residency: UNKNOWN (G-35)
+    retention: UNKNOWN; for human review (G-48)
+    versioning: contract version stored with each load
+    schema_change_control: UNKNOWN (G-49)
+    failure_handling: as DC-01
+    observability: link rate to stops; rejects; freshness
+
+  - id: DC-04
+    name: Quality or rework record
+    data_object: DO-04
+    contract_status: DRAFT (optional; source is an ASSUMPTION, A-11)
+    source: {inventory: [SRC-04], system_of_record: UNKNOWN, owner: UNKNOWN, interfaces: [IF-04]}
+    consumers: [LC-07, LC-08, LC-09]
+    purpose: First-pass yield guardrail so that faster output does not hide quality loss
+    metrics: [MET-10]
+    grain: one row per run (RECOMMENDATION)
+    keys: {primary: run_id, foreign: [], stability: UNKNOWN}
+    fields:
+      - {name: run_id, type: string, required: true, semantics: run the units belong to, proposed: true}
+      - {name: units_started, type: decimal, unit: UNKNOWN, required: true, semantics: units entering inspection, proposed: true}
+      - {name: units_passed_first_time, type: decimal, unit: UNKNOWN, required: true, semantics: passed without rework, proposed: true}
+      - {name: units_reworked, type: decimal, unit: UNKNOWN, required: false, semantics: units sent to rework, proposed: true}
+    excluded_fields: [inspector_id, inspector_name]
+    freshness_sla: UNKNOWN
+    completeness_sla: UNKNOWN
+    quality_rules:
+      - {id: QR-04-1, rule: units_passed_first_time not greater than units_started, severity: critical}
+      - {id: QR-04-2, rule: link rate to DC-01 runs is reported, severity: high}
+    sensitivity: business-confidential
+    residency: UNKNOWN (G-35)
+    retention: UNKNOWN; for human review (G-48)
+    versioning: contract version stored with each load
+    schema_change_control: UNKNOWN (G-49)
+    failure_handling: as DC-01
+    observability: link rate to runs
+
+  - id: DC-05
+    name: Reference data and definitions
+    data_object: DO-05
+    contract_status: DRAFT
+    source: {inventory: [SRC-06], system_of_record: "UNKNOWN for code lists and calendar; LC-06 for approved definitions (LOGICAL-NEW)", owner: "UNKNOWN (definition approver, G-28)", interfaces: [IF-05, IF-14]}
+    consumers: [LC-07, LC-08, LC-09, LC-11]
+    purpose: Give every metric and code one governed meaning
+    metrics: [all]
+    grain: one row per code, resource, shift period or definition per version
+    keys: {primary: [list_name, code_or_id, version], foreign: [], stability: versioned}
+    fields:
+      - {name: list_name, type: enum, values: [reason_code, resource, shift_calendar, planned_rule, scheduled_time, good_output, work_type], required: true, semantics: which list or definition, proposed: true}
+      - {name: code_or_id, type: string, required: true, semantics: "code, resource id or definition key", proposed: true}
+      - {name: label, type: string, required: true, semantics: human description, proposed: true}
+      - {name: definition_text, type: string, required: false, semantics: agreed wording, proposed: true}
+      - {name: parent_code, type: string, required: false, semantics: hierarchy if any, proposed: true}
+      - {name: version, type: string, required: true, semantics: version id, proposed: true}
+      - {name: valid_from, type: date, required: true, semantics: first date in force, proposed: true}
+      - {name: valid_to, type: date, required: false, semantics: last date in force, proposed: true}
+      - {name: approved_by_role, type: string, required: true, semantics: "role that approved, never a person's name", proposed: true}
+      - {name: approval_status, type: enum, values: [proposed, agreed, retired], required: true, semantics: status; all metric definitions are currently proposed, proposed: true}
+    excluded_fields: [approver_name]
+    freshness_sla: on approved change, checked at each load
+    completeness_sla: every code seen in DC-02 and every resource seen in DC-01 must exist
+    quality_rules:
+      - {id: QR-05-1, rule: no overlapping validity for the same key, severity: critical}
+      - {id: QR-05-2, rule: every metric result cites an agreed definition version, severity: critical}
+      - {id: QR-05-3, rule: changes create a new version; past results are never rewritten, severity: critical}
+    known_quality_evidence: Metric definitions are all PROPOSED (Module 3); reason-code semantics are inconsistent (E-05).
+    sensitivity: low
+    residency: UNKNOWN (G-35)
+    retention: keep all versions for as long as results that cite them are kept (RECOMMENDATION; policy UNKNOWN)
+    versioning: version per row; history never deleted
+    schema_change_control: approver UNKNOWN (G-28)
+    failure_handling: unknown code values quarantined; loads use latest agreed version
+    observability: definition version in use per load and per result
+
+  - id: DC-06
+    name: Coding-consistency sample result
+    data_object: DO-07
+    contract_status: DRAFT (depends on privacy approval, G-10, G-47)
+    source: {inventory: [SRC-07], system_of_record: LC-10 (LOGICAL-NEW), owner: UNKNOWN, interfaces: [IF-09a, IF-09b]}
+    consumers: [LC-09]
+    purpose: Measure how consistently stops are coded
+    metrics: [MET-12, MET-13]
+    grain: one row per sampled stop per independent coder role
+    keys: {primary: [round_id, stop_id, coder_role], foreign: [stop_id], stability: UNKNOWN}
+    fields:
+      - {name: round_id, type: string, required: true, semantics: sampling round, proposed: true}
+      - {name: stop_id, type: string, required: true, semantics: sampled stop, proposed: true}
+      - {name: original_code, type: string, required: true, semantics: code as recorded, proposed: true}
+      - {name: independent_code, type: string, required: true, semantics: code assigned by independent coder, proposed: true}
+      - {name: coder_role, type: string, required: true, semantics: "role only, never a name", proposed: true}
+      - {name: sample_rule, type: string, required: true, semantics: rule used to select the stop, proposed: true}
+    excluded_fields: [coder_name, operator_id]
+    freshness_sla: per round
+    completeness_sla: incomplete rounds are not reported
+    quality_rules:
+      - {id: QR-06-1, rule: sample is random under the stated rule, severity: critical}
+      - {id: QR-06-2, rule: agreement is reported with a chance-corrected measure, severity: high}
+    sensitivity: sensitive until G-10 is cleared; roles only
+    residency: UNKNOWN (G-35)
+    retention: UNKNOWN; for human review (G-48)
+    versioning: round id
+    schema_change_control: FDE team until a process owner exists
+    failure_handling: sample refused if privacy approval is absent
+    observability: sample size, selection rule, coverage by role
+
+  - id: DC-07
+    name: Existing report values
+    data_object: DO-08
+    contract_status: DRAFT (optional; source is an ASSUMPTION, A-12)
+    source: {inventory: [SRC-05], system_of_record: UNKNOWN, owner: UNKNOWN, interfaces: [IF-11]}
+    consumers: [LC-09]
+    purpose: Check whether today's reports and the new metrics agree on the same period
+    metrics: [MET-14, MET-15]
+    grain: one row per reported metric per period
+    keys: {primary: [report_name, metric_label, period], foreign: [], stability: UNKNOWN}
+    fields:
+      - {name: report_name, type: string, required: true, semantics: which existing report, proposed: true}
+      - {name: metric_label, type: string, required: true, semantics: name as shown in that report, proposed: true}
+      - {name: period, type: string, required: true, semantics: period covered, proposed: true}
+      - {name: reported_value, type: decimal, unit: UNKNOWN, required: true, semantics: value shown, proposed: true}
+      - {name: report_available_time, type: timestamp, required: false, semantics: "when the report was available, for MET-15", proposed: true}
+    excluded_fields: []
+    freshness_sla: per comparison period
+    completeness_sla: n/a
+    quality_rules:
+      - {id: QR-07-1, rule: definitions and periods aligned before comparison; mismatches reported not corrected, severity: high}
+    sensitivity: business-confidential
+    residency: UNKNOWN (G-35)
+    retention: UNKNOWN; for human review (G-48)
+    versioning: per comparison period
+    schema_change_control: n/a
+    failure_handling: as DC-01
+    observability: comparison log
+
+  - id: DC-08
+    name: Metric result (internal output)
+    data_object: DO-06
+    contract_status: DRAFT (produced by LC-09, consumed by views and benefits tracking)
+    source: {inventory: [LC-09], system_of_record: LC-09, owner: UNKNOWN, interfaces: [IF-08]}
+    consumers: [LC-11, benefits tracker]
+    purpose: Carry each result with its definition and input counts so it can be reproduced and audited
+    metrics: [all computable metrics]
+    grain: one row per metric, period, grain level and definition version
+    keys: {primary: [metric_id, period, grain_level, definition_version], foreign: [], stability: versioned}
+    fields:
+      - {name: metric_id, type: string, required: true, semantics: MET id, proposed: true}
+      - {name: period, type: string, required: true, semantics: period covered, proposed: true}
+      - {name: grain_level, type: enum, values: [resource, line, site], required: true, semantics: shift is NOT allowed until K-02 is met, proposed: true}
+      - {name: value, type: decimal, required: false, semantics: result; null if withheld, proposed: true}
+      - {name: withheld_reason, type: string, required: false, semantics: why a value was withheld, proposed: true}
+      - {name: definition_version, type: string, required: true, semantics: version from DC-05, proposed: true}
+      - {name: input_counts, type: string, required: true, semantics: records used and rejected, proposed: true}
+    excluded_fields: [operator_id]
+    freshness_sla: per metric cadence (UNKNOWN)
+    completeness_sla: result withheld when input checks fail
+    quality_rules:
+      - {id: QR-08-1, rule: "result withheld, not estimated, when inputs fail critical rules", severity: critical}
+      - {id: QR-08-2, rule: ratio of sums used for aggregates, severity: high}
+    sensitivity: business-confidential
+    residency: UNKNOWN (G-35)
+    retention: UNKNOWN; for human review (G-48)
+    versioning: definition version and contract version stored
+    schema_change_control: FDE team until an owner exists
+    failure_handling: result withheld with reason
+    observability: input counts and definition version with every result

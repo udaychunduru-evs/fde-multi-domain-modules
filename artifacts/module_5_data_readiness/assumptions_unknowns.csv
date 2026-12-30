@@ -1,0 +1,19 @@
+id,item,type,why_it_matters,validation_question,owner,status
+G-41,Field-level schema grain and keys of each candidate source,UNKNOWN,Contracts cannot be field-specific,What identifiers and grain does each source use?,UNKNOWN,Open
+G-42,Timestamp provenance time zone clock agreement and late or back-filled entries (extends G-13),UNKNOWN,Duration metrics depend on it,Are stop times system-captured or entered by hand and how late can they be entered?,UNKNOWN,Open
+G-43,Reason-code list versions edit rights mandatory or free text and change recording (extends DR-2),UNKNOWN,Code semantics are the known quality issue (E-05),Who owns the list and how does it change?,UNKNOWN,Open
+G-44,Who assigns planned or unplanned class when and whether it can change,UNKNOWN,Splits MET-04 and MET-05,What is the rule and who applies it?,UNKNOWN,Open
+G-45,Identifier linkage across run stop work order and quality and storage of stops spanning shifts or midnight,UNKNOWN,Joins and shift attribution,Which keys link the records and are they stable?,UNKNOWN,Open
+G-46,Baseline data quality completeness duplicates missing end times outliers,UNKNOWN,No quality result exists,What do the quality rules in 03_ show on a masked sample?,UNKNOWN,Open
+G-47,Approval route purpose and consent for extracts containing shift or role information (extends G-10 G-18),UNKNOWN,Privacy gate before any extract,Who approves and on what purpose?,UNKNOWN,Open
+G-48,Retention deletion legal-hold and residency rules per source and for the measurement store (extends G-35),UNKNOWN,Contract retention fields,What must be kept or deleted and where may it sit?,UNKNOWN,Open
+G-49,Change control for source schemas and code lists,UNKNOWN,Contract versioning,How are consumers told of changes?,UNKNOWN,Open
+G-50,History depth available per source,UNKNOWN,Baseline window,How many months or years can be extracted?,UNKNOWN,Open
+C-17,Contracts requested before any source is seen,UNKNOWN,Risk of treating logical fields as client fields,Label as drafts of logical needs,FDE team,Open
+C-18,Readiness rating requested with no evidence,UNKNOWN,Risk of false READY,Default UNKNOWN; NOT READY only on evidence,FDE team,Open
+C-19,Synthetic CSVs in data/synthetic could tempt a readiness test,UNKNOWN,Synthetic data is not client evidence,Not used,FDE team,Open
+A-13,Run stop maintenance and quality records can be linked by stable identifiers,ASSUMPTION,Joins for MET-06 MET-07 MET-10,Masked sample (DR-1 DR-3 DR-4; G-45),FDE team,Open
+A-14,Extracts can omit operator identity at source or at load,ASSUMPTION,Basis of ADR-002 in contracts,Source owner and privacy review (G-47),FDE team,Open
+A-15,History long enough for a baseline exists,ASSUMPTION,Baselines (Module 3),Confirm history depth (G-50),FDE team,Open
+AH-04,Stop timestamps are reliable enough for duration metrics,HYPOTHESIS,Validity of MET-04 to MET-07,Compare sample with an independent record,FDE team,Open
+AH-05,Code inconsistency can be measured by independent re-coding of a masked sample,HYPOTHESIS,Feasibility of MET-12,Pilot round (DR-2 DR-3),FDE team,Open
