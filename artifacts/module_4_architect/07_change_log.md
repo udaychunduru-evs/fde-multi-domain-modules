@@ -23,3 +23,6 @@
 | H-R7 and carried H-R items | Not changed; accepted gaps for the gate. | none |
 
 Version references in files changed: status lines updated to v0.2. `06_validation_review.md` is left as the v0.1 record.
+
+## v0.3 correction note (2026-12-30, found in Module 5 review M-01)
+After Module 4 approval (tag `m4-v0.2-approved`), the Module 5 review found that AR-16 traced MET-10 to DEC-01. The Module 3 KPI tree maps MET-10 to DEC-05 and DEC-07. Corrected in `01_architecture_requirements.md` and `traceability_extension.csv`. No other Module 4 content changed; the approval record (D-M4-06) is unaffected. The approved tag still points to the earlier text.

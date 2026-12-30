@@ -25,7 +25,7 @@
 | AR-13 | Monitor freshness, completeness, volume and reconciliation, and alert the owner | MET-14, MET-15; C-12 | RECOMMENDATION | LC-13 | IF-12 | Alerts raised on seeded faults |
 | AR-14 | Never write back to or disturb production systems; extraction is read-only | Safety and availability of operations; G-33 (UNKNOWN) | RECOMMENDATION | LC-07 | IF-01..IF-04 | Access configuration review |
 | AR-15 | Meet residency, retention and purpose limits for all stored data | G-10, G-35; K-04 | RECOMMENDATION (limits UNKNOWN) | LC-08, LC-12 | IF-06 | Limits documented and tested once known |
-| AR-16 | Optionally capture first-pass yield and rework per run as a quality guardrail, linked to run id (DO-04). Optional until a quality source is confirmed | MET-10; DEC-01; G-31 | RECOMMENDATION (optional) | LC-04, LC-07, LC-08 | IF-04, IF-06 | Link rate of quality records to runs is reported; MET-10 computed only if the link rate is acceptable to the owner |
+| AR-16 | Optionally capture first-pass yield and rework per run as a quality guardrail, linked to run id (DO-04). Optional until a quality source is confirmed | MET-10; DEC-05, DEC-07 (corrected in v0.3 note; v0.2 said DEC-01); G-31 | RECOMMENDATION (optional) | LC-04, LC-07, LC-08 | IF-04, IF-06 | Link rate of quality records to runs is reported; MET-10 computed only if the link rate is acceptable to the owner |
 
 AR-16 was added in v0.2 (v0.1 had AR-01..AR-15). Metrics are mapped to requirements in `traceability_extension.csv` (all MET-01..MET-15, MET-20, MET-21 covered; see out-of-scope list for MET-16 to MET-19).
 
